@@ -71,6 +71,7 @@ The form is copied from `omp-lite/src/modules/rqw-windows-pack/vscode/index.js`,
 8. **code**: on first use `agy` unpacks its own `rg` into the user's cache folder and starts it. When that is denied it falls back to a slower search.
 9. **mac**: `ESC CR` (Alt+Enter), `LF` (Ctrl+J) and `ESC[13;2u` each insert a new line in the prompt. **code**: Alt+Enter is a documented new-line key of `agy`. The extension binds Shift+Enter to `ESC CR`. **guess**: the Windows console hands `ESC CR` on to `agy` as Alt+Enter.
 10. **mac**: `settings.json` keeps the keys the harness sets; `agy` sorts the file at start.
+11. **code**: on Windows the same tree lives in `%USERPROFILE%\.gemini`: the documentation names `%USERPROFILE%\.gemini\config\config.json` and `%USERPROFILE%\.gemini\antigravity-cli\log`. The extension installs the harness there.
 
 ## Lessons and where they live
 
