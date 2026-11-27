@@ -1,0 +1,8 @@
+{
+	"queuedMessages": "send-immediately",
+	"statusLine": {
+		"type": "command",
+		"command": "node \"{gemini}/harness-mini/statusline.js\"",
+		"enabled": true
+	}
+}

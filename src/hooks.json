@@ -1,0 +1,11 @@
+{
+	"harness-mini-reminder": {
+		"PreInvocation": [
+			{
+				"type": "command",
+				"command": "node \"{gemini}/harness-mini/reminder.js\"",
+				"timeout": 10
+			}
+		]
+	}
+}

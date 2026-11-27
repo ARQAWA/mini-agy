@@ -1,0 +1,31 @@
+{
+	"name": "agycli",
+	"displayName": "ARQAWA AGYCLI",
+	"publisher": "arqawa",
+	"version": "0.0.1",
+	"engines": {
+		"vscode": "^1.86.0"
+	},
+	"main": "./index.js",
+	"activationEvents": [],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/ARQAWA/mini-agy.git"
+	},
+	"contributes": {
+		"commands": [
+			{ "command": "agycli.newTab", "title": "New Tab", "category": "AGY CLI" },
+			{ "command": "agycli.shellTab", "title": "New Terminal Tab", "category": "AGY CLI" },
+			{ "command": "agycli.update", "title": "Update", "category": "AGY CLI" },
+			{ "command": "agycli.updateAgy", "title": "Update AGY", "category": "AGY CLI" }
+		],
+		"keybindings": [
+			{
+				"key": "shift+enter",
+				"command": "workbench.action.terminal.sendSequence",
+				"when": "terminalFocus && agycli.terminalActive",
+				"args": { "text": "\u001b\r" }
+			}
+		]
+	}
+}

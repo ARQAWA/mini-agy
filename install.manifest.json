@@ -1,0 +1,25 @@
+{
+	"version": 1,
+	"files": [
+		{ "from": "src/AGENTS.md", "to": "AGENTS.md" },
+		{ "from": "src/reminder.md", "to": "harness-mini/reminder.md" },
+		{ "from": "src/reminder.js", "to": "harness-mini/reminder.js" },
+		{ "from": "src/statusline.js", "to": "harness-mini/statusline.js" }
+	],
+	"config": [
+		{ "from": "src/hooks.json", "to": "config/hooks.json" },
+		{ "from": "src/settings.json", "to": "antigravity-cli/settings.json" }
+	],
+	"env": {
+		"AGY_CLI_AUTO_COMPACT_OVERRIDE": "400K"
+	},
+	"vscode": {
+		"target": "win32-x64",
+		"files": [
+			{ "from": "vscode/index.js", "to": "index.js" },
+			{ "from": "vscode/package.json", "to": "package.json" },
+			{ "from": "vscode/runtime.json", "to": "runtime.json" },
+			{ "from": "vscode/messages.json", "to": "messages.json" }
+		]
+	}
+}
