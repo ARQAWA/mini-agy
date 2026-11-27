@@ -38,9 +38,24 @@ function shortDir(dir, max = 26) {
 
 function branch(dir) {
 	try {
-		return execFileSync("git", ["-C", dir, "branch", "--show-current"], {
+		const out = execFileSync("git", ["-C", dir, "status", "--porcelain=v2", "--branch"], {
 			encoding: "utf8", timeout: 1000, stdio: ["ignore", "pipe", "ignore"],
-		}).trim();
+		});
+		let head = "", ahead = 0, behind = 0, dirty = 0;
+		for (const row of out.split(/\r?\n/)) {
+			if (!row) continue;
+			if (row.startsWith("# branch.head ")) head = row.slice(14);
+			else if (row.startsWith("# branch.ab ")) {
+				const m = row.match(/\+(\d+)\s+-(\d+)/);
+				if (m) { ahead = Number(m[1]); behind = Number(m[2]); }
+			} else if (!row.startsWith("#")) dirty++;
+		}
+		if (!head || head === "(detached)") return "";
+		const parts = [head];
+		if (ahead) parts.push(`+${ahead}`);
+		if (behind) parts.push(`-${behind}`);
+		if (dirty) parts.push(`*${dirty}`);
+		return parts.join(" ");
 	} catch {
 		return "";
 	}
