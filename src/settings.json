@@ -15,7 +15,7 @@
 	"showFeedbackSurvey": false,
 	"statusLine": {
 		"type": "command",
-		"command": "node \"{gemini}/harness-mini/statusline.js\"",
+		"command": "node {gemini}/harness-mini/statusline.js",
 		"enabled": true
 	},
 	"toolPermission": "always-proceed",
