@@ -661,4 +661,4 @@ function deactivate() {
 	active = null;
 }
 
-module.exports = { activate, deactivate, createCli, installHarness, updateProgram, selectProgram, transport };
+module.exports = { activate, deactivate, installHarness };
