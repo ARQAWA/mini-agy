@@ -6,15 +6,11 @@ const { execFileSync } = require("child_process");
 
 const dim = text => `\x1b[2m${text}\x1b[22m`;
 const width = text => text.replace(/\x1b\[[0-9;]*m/g, "").length;
-const percent = value => `${Math.round(value)}%`;
+const percent = value => `${Math.ceil(value)}%`;
 
 const EFFORT = { low: "lw", medium: "md", high: "hi", xhigh: "xh", max: "mx" };
 const MODEL_WORD = { sonnet: "sonn", haiku: "haik", hydrogen: "hydr", flash: "flsh" };
-const QUOTA_ID = {
-	third_party: "3p", anthropic: "3p", claude: "3p",
-	google: "ggl", gemini: "ggl",
-	orchestrator: "orh", openrouter: "orh",
-};
+const COMPACT = 400000;
 
 function shortModel(model) {
 	if (!model) return "";
@@ -82,26 +78,30 @@ function render(state) {
 	if (dir) top[0].push(shortDir(dir));
 
 	const running = (state.subagents || []).filter(agent => agent.status === "running").length;
-	if (running) top[1].push(`ag${running}`);
+	if (running) top[1].push(`ag ${running}`);
 	const usage = state.context_window?.current_usage;
+	let all = 0;
 	if (usage) {
 		const read = usage.cache_read_input_tokens || 0;
-		const all = read + (usage.input_tokens || 0) + (usage.cache_creation_input_tokens || 0);
-		if (all) top[1].push(`q${percent((read / all) * 100)}`);
+		all = read + (usage.input_tokens || 0) + (usage.cache_creation_input_tokens || 0);
+		if (all) top[1].push(`q ${percent((read / all) * 100)}`);
 	}
-	if (typeof state.context_window?.used_percentage === "number") {
-		top[1].push(`ctx${percent(state.context_window.used_percentage)}`);
+	if (all) top[1].push(`ctx ${percent((all / COMPACT) * 100)}`);
+	else if (typeof state.context_window?.used_percentage === "number") {
+		top[1].push(`ctx ${percent(state.context_window.used_percentage)}`);
 	}
 
 	if (dir && state.vcs?.type === "git") {
 		const name = branch(dir);
 		if (name) bottom[0].push(name);
 	}
+	const quotas = {};
 	for (const [id, bucket] of Object.entries(state.quota || {})) {
 		if (bucket.disabled || typeof bucket.remaining_fraction !== "number") continue;
-		const shortId = QUOTA_ID[id.toLowerCase()] || id.toLowerCase().slice(0, 3);
-		bottom[1].push(`${shortId} ${percent(bucket.remaining_fraction * 100)}`);
+		const key = /gemini|google/i.test(id) ? "ggl" : /claude|anthropic|third|3p/i.test(id) ? "3p" : id.slice(0, 3).toLowerCase();
+		(quotas[key] ||= []).push(percent(Math.max(0, (1 - bucket.remaining_fraction) * 100 - 1e-9)));
 	}
+	for (const [key, vals] of Object.entries(quotas)) bottom[1].push(`${key} ${vals.join("/")}`);
 
 	const total = state.terminal_width || 0;
 	return line(top[0], top[1], total) + "\n" + line(bottom[0], bottom[1], total);

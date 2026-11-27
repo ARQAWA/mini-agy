@@ -1,8 +1,26 @@
 {
+	"agentMode": "",
+	"allowNonWorkspaceAccess": true,
+	"artifactReviewPolicy": "always-proceed",
+	"colorScheme": "dark",
+	"editor": "nano",
+	"model": "Gemini 4 Hydrogen (XHigh)",
+	"orchestrator": {
+		"planner": "Gemini 4 Neon (Low)",
+		"executor": "Gemini 4 Hydrogen (Medium)"
+	},
+	"pickerGrouping": "grouped",
 	"queuedMessages": "send-immediately",
+	"runningLightSpeed": "off",
+	"showFeedbackSurvey": false,
 	"statusLine": {
 		"type": "command",
 		"command": "node \"{gemini}/harness-mini/statusline.js\"",
 		"enabled": true
+	},
+	"toolPermission": "always-proceed",
+	"verbosity": "low",
+	"voice": {
+		"voiceMode": "dictation"
 	}
 }
