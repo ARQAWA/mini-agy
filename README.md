@@ -16,7 +16,7 @@ The GitHub repository is `ARQAWA/mini-agy`.
 | `src/skills/rqw-contract/` | Skill: interview, contract, freeze, work and acceptance by the contract. | `~/.gemini/config/skills/rqw-contract/` |
 | `src/skills/rqw-qa/` | Skill: a tester task in three stages with contracts. | `~/.gemini/config/skills/rqw-qa/` |
 | `src/hooks.json` | Registers the hook as `harness-mini-reminder`. | merged into `~/.gemini/config/hooks.json` |
-| `src/settings.json` | `statusLine` and `"queuedMessages": "send-immediately"`. | merged into `~/.gemini/antigravity-cli/settings.json` |
+| `src/settings.json` | The owner's agy settings, the same on every machine: `statusLine`, `"queuedMessages": "send-immediately"`, permissions, look, voice. No model: the choice of the model stays with the machine. | merged into `~/.gemini/antigravity-cli/settings.json` |
 | `install.manifest.json` | What goes where: `files`, `config`, `env`, and `vscode.files` for the extension build. | not installed |
 | `install.js` | The installer for this Mac. | not installed |
 | `vscode/` | The VS Code extension `arqawa.agycli` for the Windows VDI. | Marketplace |
@@ -83,7 +83,3 @@ Checked on agy 1.5.18 with a live run on the Mac.
 - On a new owner message the transcript step `initialNumSteps - 1` has the type `USER_INPUT`.
 - A hook that fails or prints `{}` changes nothing.
 - `ESC CR` inserts a new line in the prompt.
-
-## Not here yet
-
-- Nothing.

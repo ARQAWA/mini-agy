@@ -64,7 +64,7 @@ The form is copied from `omp-lite/src/modules/rqw-windows-pack/vscode/index.js`,
 1. **code**: `agy.exe` is one Go program, 245 MB, signed by Google LLC. It holds the language server. **guess**: it runs from any folder without `agy install`; that command only edits `PATH` and shell profiles.
 2. **code**: the vendor publishes the latest release as `{version, url, sha512}` at the address in `vscode/runtime.json`, key `latest`. Its own installer reads the same file.
 3. **code**: at start `agy` spawns a background copy of itself that replaces its own file. `AGY_CLI_DISABLE_AUTO_UPDATE=true` turns it off. The tab sets it: only `Update AGY` replaces the program.
-4. **code**: `agy` runs hook and status line commands through `cmd.exe /c`. The harness commands are `node "<path with forward slashes>"`: `cmd.exe` and `sh` both read that.
+4. **code**: `agy` runs hook and status line commands through `cmd.exe /c`. The harness commands carry no quotes: with quotes around the path the status line failed on the VDI. The hook is `node ../harness-mini/reminder.js`, the status line is `node <path with forward slashes>/statusline.js`.
 5. **code**: `agy` runs the agent's shell commands in PowerShell, not in Git Bash.
 6. **code**: `agy` reads `HTTP_PROXY`, `HTTPS_PROXY` and `NO_PROXY`. **guess**: it trusts the certificates of the Windows store.
 7. **code**: sign-in opens the default browser and waits on a loopback port. The token goes to the Windows Credential Manager.
@@ -105,7 +105,7 @@ Dropped on purpose, by the owner's decisions for PCLI and ompcli: locks between 
 
 ## Not checked on the VDI
 
-Nothing of this extension ran on Windows. The list below is what a first run decides.
+The owner ran the extension on the VDI on 2026-11-28: after `Update` with the commands without quotes he wrote that everything works. The items below were not reported one by one.
 
 1. **Whether the VDI lets `agy.exe` start.** The chain is proven for `pi.exe` and `omp.exe` only. A refusal looks like `bash: .../runtime/agy.exe: Permission denied` in the tab.
 2. Whether `node` starts from `cmd.exe` under `agy`. If not, the reminder and the status line are silent; the tab still works.

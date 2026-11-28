@@ -1,6 +1,6 @@
 ---
 name: rqw-gate
-description: "Acceptance review procedure. Read it only when the blindreview, rqw-contract or rqw-qa skill sends you here."
+description: "Acceptance review procedure. Read it only when the blindreview or rqw-contract skill sends you here."
 ---
 
 # Gate

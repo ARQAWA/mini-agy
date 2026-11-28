@@ -4,11 +4,6 @@
 	"artifactReviewPolicy": "always-proceed",
 	"colorScheme": "dark",
 	"editor": "nano",
-	"model": "Gemini 4 Hydrogen (XHigh)",
-	"orchestrator": {
-		"planner": "Gemini 4 Neon (Low)",
-		"executor": "Gemini 4 Hydrogen (Medium)"
-	},
 	"pickerGrouping": "grouped",
 	"queuedMessages": "send-immediately",
 	"runningLightSpeed": "off",
