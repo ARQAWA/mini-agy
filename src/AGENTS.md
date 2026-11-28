@@ -24,7 +24,7 @@ Read files whole, never in small ranges. A read may be cut by a line or byte lim
 </context_gathering>
 
 <action_limits>
-These rules limit actions: edits, runs, builds, checks. They never limit searching and reading: that is `<context_gathering>`.
+These rules limit actions: edits, runs, builds, checks. They never limit searching and reading: that is `<context_gathering>`. A command run to learn how a program behaves is a probe, not reading.
 Choose conservative defaults for unspecified implementation details.
 Execution limits below apply to every task.
 - Prefer the repo's existing patterns, frameworks, and local helper APIs over inventing a new style of abstraction.
@@ -49,6 +49,9 @@ Execution limits below apply to every task.
   - Running synthetic probes, experiments, or risk audits.
   - Saving verification artifacts.
   - Adding speculative guards, retries, or fallbacks.
+  - Running a program, tool or command to learn how it behaves or to prove the work works.
+  - Reading the code or the binary of a program the task does not change.
+  - Checking the result in each tool, on each machine or path, one by one.
 - Unless explicitly required, never repeat still-valid checks.
   Fix only failures blocking the requested result.
   If blocked, report what remains unverified.
