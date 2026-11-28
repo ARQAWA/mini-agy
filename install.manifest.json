@@ -4,7 +4,13 @@
 		{ "from": "src/AGENTS.md", "to": "AGENTS.md" },
 		{ "from": "src/reminder.md", "to": "harness-mini/reminder.md" },
 		{ "from": "src/reminder.js", "to": "harness-mini/reminder.js" },
-		{ "from": "src/statusline.js", "to": "harness-mini/statusline.js" }
+		{ "from": "src/statusline.js", "to": "harness-mini/statusline.js" },
+		{ "from": "src/skills/blindreview/SKILL.md", "to": "config/skills/blindreview/SKILL.md" },
+		{ "from": "src/skills/rqw-gate/SKILL.md", "to": "config/skills/rqw-gate/SKILL.md" },
+		{ "from": "src/skills/rqw-gate/lost.md", "to": "config/skills/rqw-gate/lost.md" },
+		{ "from": "src/skills/rqw-gate/extra.md", "to": "config/skills/rqw-gate/extra.md" },
+		{ "from": "src/skills/rqw-contract/SKILL.md", "to": "config/skills/rqw-contract/SKILL.md" },
+		{ "from": "src/skills/rqw-qa/SKILL.md", "to": "config/skills/rqw-qa/SKILL.md" }
 	],
 	"config": [
 		{ "from": "src/hooks.json", "to": "config/hooks.json" },

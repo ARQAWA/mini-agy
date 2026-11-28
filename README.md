@@ -11,6 +11,10 @@ The GitHub repository is `ARQAWA/mini-agy`.
 | `src/reminder.md` | The reminder: Communication and Workflow. | `~/.gemini/harness-mini/reminder.md` |
 | `src/reminder.js` | Hook `PreInvocation`. Puts the reminder before the model once per owner message. Skips subagents. | `~/.gemini/harness-mini/reminder.js` |
 | `src/statusline.js` | The status line. | `~/.gemini/harness-mini/statusline.js` |
+| `src/skills/blindreview/` | Skill: acceptance review of finished work against the owner's words. | `~/.gemini/config/skills/blindreview/` |
+| `src/skills/rqw-gate/` | Skill: the review procedure. `lost.md` and `extra.md` are the texts of the two reviewers, `self` subagents on tier `flash`. | `~/.gemini/config/skills/rqw-gate/` |
+| `src/skills/rqw-contract/` | Skill: interview, contract, freeze, work and acceptance by the contract. | `~/.gemini/config/skills/rqw-contract/` |
+| `src/skills/rqw-qa/` | Skill: a tester task in three stages with contracts. | `~/.gemini/config/skills/rqw-qa/` |
 | `src/hooks.json` | Registers the hook as `harness-mini-reminder`. | merged into `~/.gemini/config/hooks.json` |
 | `src/settings.json` | `statusLine` and `"queuedMessages": "send-immediately"`. | merged into `~/.gemini/antigravity-cli/settings.json` |
 | `install.manifest.json` | What goes where: `files`, `config`, `env`, and `vscode.files` for the extension build. | not installed |
@@ -82,4 +86,4 @@ Checked on agy 1.5.18 with a live run on the Mac.
 
 ## Not here yet
 
-- Review: skills `blindreview`, `highreview`, `reviewer` and the agent `acceptor`.
+- Nothing.
