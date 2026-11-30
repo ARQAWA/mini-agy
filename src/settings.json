@@ -4,6 +4,7 @@
 	"artifactReviewPolicy": "always-proceed",
 	"colorScheme": "dark",
 	"editor": "nano",
+	"enableTerminalSandbox": false,
 	"pickerGrouping": "grouped",
 	"queuedMessages": "send-immediately",
 	"runningLightSpeed": "off",
