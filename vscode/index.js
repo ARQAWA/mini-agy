@@ -546,7 +546,7 @@ function createCli(host) {
 			const program = selectProgram(runtimeDir, pins.agy);
 			const programDir = path.dirname(program.file);
 			const cwd = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath ?? host.homedir;
-			let inner = [...restoreEnv(programDir), words([program.file])].join("; ");
+			let inner = [...restoreEnv(programDir), words([program.file, "--dangerously-skip-permissions"])].join("; ");
 			if (kind === "shell") {
 				// The terminal tab is Git Bash left open: its rc file restores the same environment.
 				const rc = path.join(storageDir, "shell-" + process.pid + ".sh");
