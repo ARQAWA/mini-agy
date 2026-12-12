@@ -1,5 +1,5 @@
 // agy status line, two lines. Top: model and effort, folder; right: subagents, cache hit, context.
-// Bottom: git branch; right: quota.
+// Bottom: git branch; right: session id, google quota.
 const fs = require("fs");
 const os = require("os");
 const { execFileSync } = require("child_process");
@@ -95,10 +95,13 @@ function render(state) {
 		const name = branch(dir);
 		if (name) bottom[0].push(name);
 	}
+	const sessionId = String(state.conversation_id || state.session_id || "").slice(0, 8);
+	if (sessionId) bottom[1].push(sessionId);
 	const quotas = {};
 	for (const [id, bucket] of Object.entries(state.quota || {})) {
 		if (bucket.disabled || typeof bucket.remaining_fraction !== "number") continue;
-		const key = /gemini|google/i.test(id) ? "ggl" : /claude|anthropic|third|3p/i.test(id) ? "3p" : id.slice(0, 3).toLowerCase();
+		if (/claude|anthropic|third|3p/i.test(id)) continue;
+		const key = /gemini|google/i.test(id) ? "ggl" : id.slice(0, 3).toLowerCase();
 		(quotas[key] ||= []).push(percent(Math.max(0, (1 - bucket.remaining_fraction) * 100 - 1e-9)));
 	}
 	for (const [key, vals] of Object.entries(quotas)) bottom[1].push(`${key} ${vals.join("/")}`);

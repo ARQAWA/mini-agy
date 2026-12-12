@@ -7,25 +7,24 @@
 		{ "from": "src/statusline.js", "to": "harness-mini/statusline.js" },
 		{ "from": "src/skills/blindreview/SKILL.md", "to": "config/skills/blindreview/SKILL.md" },
 		{ "from": "src/skills/rqw-gate/SKILL.md", "to": "config/skills/rqw-gate/SKILL.md" },
-		{ "from": "src/skills/rqw-gate/lost.md", "to": "config/skills/rqw-gate/lost.md" },
-		{ "from": "src/skills/rqw-gate/extra.md", "to": "config/skills/rqw-gate/extra.md" },
-		{ "from": "src/skills/rqw-contract/SKILL.md", "to": "config/skills/rqw-contract/SKILL.md" },
-		{ "from": "src/skills/rqw-qa/SKILL.md", "to": "config/skills/rqw-qa/SKILL.md" }
+		{ "from": "src/skills/rqw-skill-design/SKILL.md", "to": "config/skills/rqw-skill-design/SKILL.md" },
+		{ "from": "src/skills/rqw-skill-design/references/best-practices.md", "to": "config/skills/rqw-skill-design/references/best-practices.md" },
+		{ "from": "src/skills/rqw-skill-design/references/specification.md", "to": "config/skills/rqw-skill-design/references/specification.md" },
+		{ "from": "src/skills/rqw-skill-design/references/evaluating-skills.md", "to": "config/skills/rqw-skill-design/references/evaluating-skills.md" },
+		{ "from": "src/skills/rqw-skill-design/references/optimizing-descriptions.md", "to": "config/skills/rqw-skill-design/references/optimizing-descriptions.md" },
+		{ "from": "src/skills/rqw-skill-design/references/using-scripts.md", "to": "config/skills/rqw-skill-design/references/using-scripts.md" }
 	],
 	"config": [
 		{ "from": "src/hooks.json", "to": "config/hooks.json" },
 		{ "from": "src/settings.json", "to": "antigravity-cli/settings.json" }
 	],
+	"remove": [
+		"config/skills/rqw-contract/SKILL.md",
+		"config/skills/rqw-qa/SKILL.md",
+		"config/skills/rqw-gate/lost.md",
+		"config/skills/rqw-gate/extra.md"
+	],
 	"env": {
 		"AGY_CLI_AUTO_COMPACT_OVERRIDE": "400K"
-	},
-	"vscode": {
-		"target": "win32-x64",
-		"files": [
-			{ "from": "vscode/index.js", "to": "index.js" },
-			{ "from": "vscode/package.json", "to": "package.json" },
-			{ "from": "vscode/runtime.json", "to": "runtime.json" },
-			{ "from": "vscode/messages.json", "to": "messages.json" }
-		]
 	}
 }
