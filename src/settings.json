@@ -11,7 +11,7 @@
 	"showFeedbackSurvey": false,
 	"statusLine": {
 		"type": "command",
-		"command": "node {gemini}/harness-mini/statusline.js",
+		"command": "{ /usr/bin/python3 '{gemini}/harness-mini/statusline.py' || cat >/dev/null; } 2>/dev/null || true",
 		"enabled": true
 	},
 	"toolPermission": "always-proceed",

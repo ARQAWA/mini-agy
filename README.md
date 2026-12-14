@@ -9,8 +9,8 @@ The GitHub repository is `ARQAWA/mini-agy`.
 | --- | --- | --- |
 | `src/AGENTS.md` | The rules. Always in the system prompt, for the main agent and subagents. | `~/.gemini/AGENTS.md` |
 | `src/reminder.md` | The reminder: Communication and Workflow. | `~/.gemini/harness-mini/reminder.md` |
-| `src/reminder.js` | Hook `PreInvocation`. Injects the reminder once per owner message, and restores the reminder plus verbatim owner quotes and `git status` once after compaction (`CHECKPOINT`). Skips subagents. | `~/.gemini/harness-mini/reminder.js` |
-| `src/statusline.js` | Two-line status line: model/effort, folder, subagents, cache hit, context; git branch, 8-char session ID, Google quota. | `~/.gemini/harness-mini/statusline.js` |
+| `src/reminder.py` | Hook `PreInvocation` (runs on `/usr/bin/python3`, independent of Homebrew `node`). Injects the reminder once per owner message, and restores the reminder plus verbatim owner quotes and `git status` once after compaction (`CHECKPOINT`). Skips subagents. | `~/.gemini/harness-mini/reminder.py` |
+| `src/statusline.py` | Two-line status line (runs on `/usr/bin/python3`, independent of Homebrew `node`): model/effort, folder, subagents, cache hit, context; git branch, 8-char session ID, Google quota. | `~/.gemini/harness-mini/statusline.py` |
 | `src/skills/blindreview/` | Skill: entry point (`blind review` and `high review` triggers) for order-based acceptance review. | `~/.gemini/config/skills/blindreview/` |
 | `src/skills/rqw-gate/` | Skill: single-reviewer acceptance procedure (`self` subagent on `flash`, reads `transcript_full.jsonl`, `1 + 1` delta cap without `settled`). | `~/.gemini/config/skills/rqw-gate/` |
 | `src/skills/rqw-skill-design/` | Skill: create, analyze (read-only), edit, and optimize agent skills using verbatim local `agentskills.io` guides in `references/`. | `~/.gemini/config/skills/rqw-skill-design/` |
@@ -43,3 +43,4 @@ Checked on agy on the Mac.
 - Compaction appends a `CHECKPOINT` step to `transcript.jsonl`; untruncated messages live in `transcript_full.jsonl` next to it.
 - A hook that fails or prints `{}` changes nothing.
 - `ESC CR` inserts a new line in the prompt.
+- `statusLine` auto-disables for the session after 30 consecutive non-zero exits, so `src/settings.json` wraps it to drain stdin and exit 0 on runtime errors.

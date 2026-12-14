@@ -3,8 +3,8 @@
 	"files": [
 		{ "from": "src/AGENTS.md", "to": "AGENTS.md" },
 		{ "from": "src/reminder.md", "to": "harness-mini/reminder.md" },
-		{ "from": "src/reminder.js", "to": "harness-mini/reminder.js" },
-		{ "from": "src/statusline.js", "to": "harness-mini/statusline.js" },
+		{ "from": "src/reminder.py", "to": "harness-mini/reminder.py" },
+		{ "from": "src/statusline.py", "to": "harness-mini/statusline.py" },
 		{ "from": "src/skills/blindreview/SKILL.md", "to": "config/skills/blindreview/SKILL.md" },
 		{ "from": "src/skills/rqw-gate/SKILL.md", "to": "config/skills/rqw-gate/SKILL.md" },
 		{ "from": "src/skills/rqw-skill-design/SKILL.md", "to": "config/skills/rqw-skill-design/SKILL.md" },
@@ -22,7 +22,9 @@
 		"config/skills/rqw-contract/SKILL.md",
 		"config/skills/rqw-qa/SKILL.md",
 		"config/skills/rqw-gate/lost.md",
-		"config/skills/rqw-gate/extra.md"
+		"config/skills/rqw-gate/extra.md",
+		"harness-mini/reminder.js",
+		"harness-mini/statusline.js"
 	],
 	"env": {
 		"AGY_CLI_AUTO_COMPACT_OVERRIDE": "400K"
