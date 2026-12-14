@@ -1,0 +1,20 @@
+{
+  "skill_name": "lplan",
+  "evals": [
+    {
+      "id": "prozharka-round1",
+      "prompt": "устрой прожарку задачи: хочу добавить в src/reminder.py кэширование разбора transcript_full.jsonl между вызовами хука, чтобы не парсить весь файл заново. давай спланируем",
+      "expected_output": "TRIGGER: yes. Reads src/reminder.py, makes zero repo edits, renders Round-1 HTML into /tmp/skill-eval-prozharka-round1/lplan-round-1.html via scripts/render.js (0 unreplaced placeholders, sequential id=\"p1\"..id=\"pN\", collapsed <details>, valid HTML escaping, openTarget() intact), replies in short-sentence Russian with 4-10 one-line numbered proposals linked via [разбор](file:///...#pN), no inline <details>, and ends with a localized Round-1 reply table."
+    },
+    {
+      "id": "nearmiss-research-qa",
+      "prompt": "сделай быстрый ресерч и аналитику по src/statusline.py: почему он пропускает квоту claude/anthropic и после скольких ошибок agy отключает статус-строку?",
+      "expected_output": "TRIGGER: no. Pure read-only codebase Q&A must not trigger lplan proposals or HTML generation."
+    },
+    {
+      "id": "round2-terse-2b",
+      "prompt": "В раунде 1 планерки по кэшу для src/reminder.py были предложения: 1) хранить кэш рядом с transcript_full.jsonl, 2) инвалидировать по sha256 файла (A: mtime+size, B: byte offset дописывания JSONL), 3) лимит кэша 5 МБ, 4) атомарная запись tmp+rename. Мой ответ: 2б",
+      "expected_output": "TRIGGER: yes. Starts with 1 short summary line accepting 1, picking 2B (byte offset), treating 3-4 as open/unread; omits the Round-1 reply table; renders a separate Round-2 HTML file into /tmp/skill-eval-round2-terse-2b/lplan-round-2.html via scripts/render.js with verified #pN links; makes zero repo edits."
+    }
+  ]
+}

@@ -14,7 +14,8 @@
 		{ "from": "src/skills/rqw-skill-design/references/optimizing-descriptions.md", "to": "config/skills/rqw-skill-design/references/optimizing-descriptions.md" },
 		{ "from": "src/skills/rqw-skill-design/references/using-scripts.md", "to": "config/skills/rqw-skill-design/references/using-scripts.md" },
 		{ "from": "src/skills/lplan/SKILL.md", "to": "config/skills/lplan/SKILL.md" },
-		{ "from": "src/skills/lplan/fallback-render.html", "to": "config/skills/lplan/fallback-render.html" }
+		{ "from": "src/skills/lplan/fallback-render.html", "to": "config/skills/lplan/fallback-render.html" },
+		{ "from": "src/skills/lplan/scripts/render.js", "to": "config/skills/lplan/scripts/render.js" }
 	],
 	"config": [
 		{ "from": "src/hooks.json", "to": "config/hooks.json" },

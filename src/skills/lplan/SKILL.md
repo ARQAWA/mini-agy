@@ -1,6 +1,6 @@
 ---
 name: lplan
-description: Aligns with the user on what to build and how before any code changes, presenting each choice as a numbered proposal. Use when the user asks for an lplan (Lucas plan).
+description: "Use this skill when the user wants pre-implementation planning, option analysis, or proposal-based alignment on what to build and how before any code changes - including 'lplan' or natural Russian requests like 'планерка'/'планёрка', 'прожарка' ('прожарь задачу/идею'), 'планирование', 'спланируй', 'подготовка', or pre-build 'ресерч' and 'аналитика' of approaches and trade-offs. Presents numbered proposals with collapsed rationale and A/B/C alternatives instead of open questions. Not for pure factual Q&A, web lookups, root-cause debugging without design choices, trivial single-path edits, review of finished work (blindreview), or skill audits (rqw-skill-design)."
 ---
 
 # When the users asks for an lplan
@@ -43,17 +43,23 @@ Get ahead of any challenges you might run into while achieving the requested tas
   | `3b` | Accepts 1 and 2, rejects 3, and chooses alternative 3b instead. Assumes you have not read 4, 5, or 6. |
   | `implement` | Accepts all proposals, leaves lplan mode, and starts implementing the agreed direction. |
 
-### Where fold-outs go
+### HTML presentation (agy)
 
-The intent of this skill is to not overwhelm the user with background info / alternative choices for every proposal, but to have this information available should they want to read it.
+Never put `<details>` or raw HTML in chat replies.
 
-We have two presentation options. Use the preferred technique only if your instructions or available skills describe a specific way to embed an HTML file in your reply, such as an `inline-content:` image reference or a `visualize` skill. Otherwise, use the fallback technique.
+For each round `N`:
+1. Render `<appDataDir>/brain/<conversation-id>/scratch/lplan-round-<N>.html` (use `/tmp/lplan-round-<N>.html` only if `<appDataDir>` is unavailable) using `scripts/render.js` resolved relative to this `SKILL.md`, passing UTF-8 JSON on stdin:
+   ```bash
+   node "<skill-dir>/scripts/render.js" "<out.html>" <<'EOF'
+   {"round":1,"task":"...","context":"...","proposals":[{"proposal":"...","title":"...","rationale":"...","alternatives":["...","..."]}]}
+   EOF
+   ```
+   The script fills `fallback-render.html`, escapes HTML, validates zero `{{...}}` leftovers, collapsed `<details>`, sequential `#p1..#pN` anchors, and `openTarget()`, and prints verified `file:///...#p1..#pN` URLs.
+2. In chat, output only the numbered 1-line proposals (no background or alternatives inline), each ending with a Markdown link `[разбор](file:///.../lplan-round-<N>.html#p<k>)` from the script output.
 
-Never put `<details>` or any other HTML directly in your reply text. No host you run in is guaranteed to render it.
+## Gotchas
 
-### Preferred presentation technique
-Write an inline visualization that is a list of the proposals, with each proposal having a <details> that contains the background section right next to it.  background sections always start collapsed.
-Do not repeat the proposals, you only write them once.
-
-### Fallback Presentation technique
-Write a html file into a temporary location that has pairs of proposal + background-section in foldout. Then also respond with the proposals without background sections inline, and after every proposal emit a link to the html file at the correct anchor, that when clicked, will open the html file at that proposals foldout. background sections always start collapsed. use `./fallback-render.html` as a template.
+- **Language and dyslexia (`reminder.md` wins)**: write chat replies, HTML proposals, `<summary>` titles, rationales, and alternatives in simple Russian on "ты" (<= 8 words per sentence, <= 4 sentences per paragraph, bold main ideas, avoid special typographic characters). Localize the Round-1 reply table into short Russian (`ок` / `accept`, `ок, кроме 4..`, `3б` / `3b`, `делай` / `implement`).
+- **Terse Russian replies and Cyrillic letters**: treat `ок`/`принял`/`да` as `accept`, `делай`/`погнали`/`реализуй` as `implement`, and Cyrillic `3а`/`3б`/`3с`/`3ц` as Latin alternatives `3A`/`3B`/`3C` (keep option labels `A, B, C`; if `3в` is ambiguous between visual `B` and 3rd option `C`, ask in one short line).
+- **No project edits during alignment**: even if the prompt mixes `"спланируй и сделай"`, touch zero repo files until the user replies `implement` / `делай` (writing `scratch/lplan-round-<N>.html` is allowed; do not collapse the round into a `<mixed_requests>` yes/no question).
+- **Distinct file per round**: never overwrite `lplan-round-1.html` in Round 2+, because recycled proposal numbers would break earlier `#p<k>` links in chat scrollback.

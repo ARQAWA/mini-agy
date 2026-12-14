@@ -14,7 +14,7 @@ The GitHub repository is `ARQAWA/mini-agy`.
 | `src/skills/blindreview/` | Skill: entry point (`blind review` and `high review` triggers) for order-based acceptance review. | `~/.gemini/config/skills/blindreview/` |
 | `src/skills/rqw-gate/` | Skill: single-reviewer acceptance procedure (`self` subagent on `flash`, reads `transcript_full.jsonl`, `1 + 1` delta cap without `settled`). | `~/.gemini/config/skills/rqw-gate/` |
 | `src/skills/rqw-skill-design/` | Skill: create, analyze (read-only), edit, and optimize agent skills using verbatim local `agentskills.io` guides in `references/`. | `~/.gemini/config/skills/rqw-skill-design/` |
-| `src/skills/lplan/` | Skill: numbered proposal-based planning before code changes (from `lucasmeijer/lucas-skills`). | `~/.gemini/config/skills/lplan/` |
+| `src/skills/lplan/` | Skill: numbered proposal-based pre-implementation planning with validated HTML fold-outs via `scripts/render.js` (adapted from `lucasmeijer/lucas-skills`). | `~/.gemini/config/skills/lplan/` |
 | `src/hooks.json` | Registers the hook as `harness-mini-reminder`. | merged into `~/.gemini/config/hooks.json` |
 | `src/settings.json` | The owner's agy settings, the same on every machine: `statusLine`, `"queuedMessages": "send-immediately"`, permissions, look, voice. No model: the choice of the model stays with the machine. | merged into `~/.gemini/antigravity-cli/settings.json` |
 | `install.manifest.json` | What goes where: `files`, `config`, `remove`, and `env`. | not installed |
