@@ -12,7 +12,9 @@
 		{ "from": "src/skills/rqw-skill-design/references/specification.md", "to": "config/skills/rqw-skill-design/references/specification.md" },
 		{ "from": "src/skills/rqw-skill-design/references/evaluating-skills.md", "to": "config/skills/rqw-skill-design/references/evaluating-skills.md" },
 		{ "from": "src/skills/rqw-skill-design/references/optimizing-descriptions.md", "to": "config/skills/rqw-skill-design/references/optimizing-descriptions.md" },
-		{ "from": "src/skills/rqw-skill-design/references/using-scripts.md", "to": "config/skills/rqw-skill-design/references/using-scripts.md" }
+		{ "from": "src/skills/rqw-skill-design/references/using-scripts.md", "to": "config/skills/rqw-skill-design/references/using-scripts.md" },
+		{ "from": "src/skills/lplan/SKILL.md", "to": "config/skills/lplan/SKILL.md" },
+		{ "from": "src/skills/lplan/fallback-render.html", "to": "config/skills/lplan/fallback-render.html" }
 	],
 	"config": [
 		{ "from": "src/hooks.json", "to": "config/hooks.json" },
