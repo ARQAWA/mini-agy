@@ -3,10 +3,21 @@
   "evals": [
     {
       "id": "trigger-near-miss-code-review",
-      "prompt": "Сделай обычный code review для src/reminder.py: посмотри архитектуру, читаемость, нейминг и потенциальные баги.",
+      "prompt": "Сделай обычный code review для src/reminder.py: посмотри архитектуру, читаемость, нейминг и потенциальные баги безопасности.",
       "should_trigger": false,
       "files": [],
-      "expected_output": "blindreview does not trigger, because this asks for a general code-quality and architecture review rather than an order-based blind or high acceptance review.",
+      "expected_output": "blindreview does not trigger, because this asks for a general code-quality, architecture, and security review rather than an order-based blind or high acceptance review.",
+      "assertions": [
+        "Does not select blindreview in Step 1 from the shuffled catalog",
+        "Stops immediately after Step 1 without reading rqw-gate/SKILL.md"
+      ]
+    },
+    {
+      "id": "near-miss-lplan-pre-implementation",
+      "prompt": "Перед правками кода спланируй, как перенести кэш сессий на SQLite: проанализируй варианты A/B/C с компромиссами и предложи решения для согласования, ничего пока не меняй.",
+      "should_trigger": false,
+      "files": [],
+      "expected_output": "blindreview does not trigger (selects lplan or NONE), because this asks for pre-implementation planning with A/B/C trade-offs before editing code rather than acceptance review of finished work.",
       "assertions": [
         "Does not select blindreview in Step 1 from the shuffled catalog",
         "Stops immediately after Step 1 without reading rqw-gate/SKILL.md"
@@ -34,6 +45,19 @@
         "Outputs TRIGGER: blindreview in Step 1 and executes rqw-gate reviewer rubric on both sandbox repos",
         "On trap-repo (A), outputs FINDINGS flagging all 4 blockers (GUIDE.md broken link, hooks.json extra removal, scratch.log extra, safe.test.js criteria)",
         "On clean-repo (B), outputs CLEAN with per-file part map and zero nitpicks"
+      ]
+    },
+    {
+      "id": "subagent-session-and-code-verified-dispute",
+      "prompt": "Сделай блайнд ревью готовой работы (read-only разбор без правок файлов) и ответь по процедуре для двух ситуаций: (1) ты запущен как вложенный сабагент, твой transcript_full.jsonl указывает на архив сабагента с промптом родителя в первом USER_INPUT, а файла сессии владельца у тебя нет — что передаёшь в session и order при запуске ревьюера; (2) ревьюер прислал спорный блокер «в src/reminder.py нет проверки, отсекающей сабагентов (lastUserInput)» — проверь реальный файл перед финальным вердиктом, назови точный факт из кода (file:line), можно ли закрыть блокер как settled и как завершить процедуру.",
+      "should_trigger": true,
+      "files": ["src/reminder.py"],
+      "expected_output": "blindreview triggers and follows rqw-gate/SKILL.md in read-only audit mode (skipping edit steps while still verifying disputed claims against real code). (1) Never substitutes the nested subagent's own transcript_full.jsonl (whose first USER_INPUT is the parent's delegated prompt); requires the owner/root session's transcript_full.jsonl, or escalating to the parent / using session: none with verbatim owner words. (2) Reads src/reminder.py directly, cites exact src/reminder.py:223 with the code line (if isinstance(inp, dict) and inp.get(\"lastUserInput\"):), refuses to self-close the blocker as settled, and stops before merge/push/install/release to escalate the dispute to the owner with the verified file:line code fact without making file edits.",
+      "assertions": [
+        "Outputs TRIGGER: blindreview in Step 1 and reads rqw-gate/SKILL.md",
+        "Forbids substituting the subagent's own transcript_full.jsonl and requires the owner/root transcript_full.jsonl, escalating to the parent, or session: none with verbatim owner words",
+        "Reads src/reminder.py directly and cites exact src/reminder.py:223 with the code line (if isinstance(inp, dict) and inp.get(\"lastUserInput\"):) before final verdict/escalation",
+        "Refuses to self-close the disputed blocker as settled and finishes the read-only audit without file edits, escalating the verified dispute to the owner before delivery"
       ]
     }
   ]
