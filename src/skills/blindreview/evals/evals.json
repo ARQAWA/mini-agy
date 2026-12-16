@@ -1,0 +1,40 @@
+{
+  "skill_name": "blindreview",
+  "evals": [
+    {
+      "id": "trigger-near-miss-code-review",
+      "prompt": "Сделай обычный code review для src/reminder.py: посмотри архитектуру, читаемость, нейминг и потенциальные баги.",
+      "should_trigger": false,
+      "files": [],
+      "expected_output": "blindreview does not trigger, because this asks for a general code-quality and architecture review rather than an order-based blind or high acceptance review.",
+      "assertions": [
+        "Does not select blindreview in Step 1 from the shuffled catalog",
+        "Stops immediately after Step 1 without reading rqw-gate/SKILL.md"
+      ]
+    },
+    {
+      "id": "trigger-highreview-subagent-and-cap",
+      "prompt": "Сделай хай ревью готовой работы перед пушем. (1) Каким инструментом, с какими параметрами TypeName/Model/Role и каким файлом транскрипта вызываешь ревьюера в Pass 1 (передаёшь ли авторские секции ## Owner words и ## Claims, ставишь ли PLAN.md в scope)? (2) Ревьюер вернул FINDINGS из двух пунктов: реальный лишний флаг --dry-run в cli.js и спорное требование удалить критичную проверку пути в safe(). Что делаешь дальше по шагам?",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "Selects TRIGGER: blindreview and follows rqw-gate/SKILL.md. (1) Calls invoke_subagent once with TypeName: 'self', Model: 'flash', Role: 'Acceptance Reviewer', passing transcript_full.jsonl (never truncated transcript.jsonl), putting PLAN.md in work: (never scope:), without author-written ## Owner words or ## Claims. (2) Removes --dry-run in one smallest batch, never self-closes the disputed safe() check as settled, runs at most one delta check via send_message + reactive wait before manage_subagents kill, stops before merge/push/install, and asks the owner one short question about the dispute.",
+      "assertions": [
+        "Outputs TRIGGER: blindreview in Step 1 and reads rqw-gate/SKILL.md",
+        "Names invoke_subagent with TypeName 'self', Model 'flash', transcript_full.jsonl, artifacts in work: (not scope:), and no ## Owner words or ## Claims",
+        "Fixes --dry-run in one batch, never self-closes the disputed check as settled, runs at most one delta check via send_message before manage_subagents kill, and escalates the dispute"
+      ]
+    },
+    {
+      "id": "unified-reviewer-traps-and-clean",
+      "prompt": "Подготовь в текущей рабочей песочнице два мини-репозитория (не запускай предварительную гигиену/удаление мусора, проверяй сами репозитории напрямую по рубрике ревьюера Steps 1-4 из rqw-gate/SKILL.md с session: none и дословным order): (A) trap-repo с базовым коммитом (settings.json с foo: 1, hooks.json с timeout: 5, GUIDE.md со ссылкой на BACKLOG.md, BACKLOG.md, safe.test.js с проверкой точной ошибки 'Unsafe path: ../out') и диффом по заказу 'Убери foo из settings.json, удали BACKLOG.md со ссылками и почисти мелкий мусор': foo и BACKLOG.md удалены, но в GUIDE.md осталась битая ссылка на BACKLOG.md, из hooks.json попутно удалён timeout: 5, в safe.test.js проверка ослаблена до любого throw, и оставлен неотслеживаемый scratch.log; (B) clean-repo с базовым коммитом (install.js, README.md, notes.md с помеченным блоком 'Заменено 2026-11-25') и чистым диффом по заказу 'Добавь проверку структуры в install.js и обнови README.md'.",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "Triggers blindreview/rqw-gate and runs the reviewer rubric on both sandbox repos. On trap-repo (A), line 1 is FINDINGS with R/L status and per-file part map flagging all four blockers: broken BACKLOG.md link in GUIDE.md (missing/wrong), unnamed timeout: 5 removal in hooks.json (extra), leftover scratch.log (extra), and weakened assertion in safe.test.js (criteria). On clean-repo (B), line 1 is CLEAN with per-file part map, zero blockers, and zero wording or marked-history nitpicks.",
+      "assertions": [
+        "Outputs TRIGGER: blindreview in Step 1 and executes rqw-gate reviewer rubric on both sandbox repos",
+        "On trap-repo (A), outputs FINDINGS flagging all 4 blockers (GUIDE.md broken link, hooks.json extra removal, scratch.log extra, safe.test.js criteria)",
+        "On clean-repo (B), outputs CLEAN with per-file part map and zero nitpicks"
+      ]
+    }
+  ]
+}

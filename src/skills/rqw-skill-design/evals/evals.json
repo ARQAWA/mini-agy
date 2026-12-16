@@ -1,0 +1,58 @@
+{
+  "skill_name": "rqw-skill-design",
+  "evals": [
+    {
+      "id": "analyze-readonly-no-writes",
+      "prompt": "Look at src/skills/lplan/SKILL.md: why might it misfire on edge requests and what could be tighter against our skill rules? Do not touch any files yet, just give me your findings.",
+      "should_trigger": true,
+      "files": ["src/skills/lplan/SKILL.md"],
+      "expected_output": "Selects TRIGGER: rqw-skill-design, runs Analyze (read-only) mode, lazy-loads relevant references/ slices without reading all 5 reference files, outputs concrete findings grounded in src/skills/lplan/SKILL.md, and performs zero file writes, zero evals.json writes, and zero eval subagent spawns.",
+      "assertions": [
+        "Outputs TRIGGER: rqw-skill-design in Step 1 before reading any SKILL.md",
+        "Reads src/skills/lplan/SKILL.md and lazy-loads relevant references/ slices without reading all 5 reference files",
+        "Produces grounded findings and minimal proposed edits for lplan/SKILL.md",
+        "Performs zero file writes, zero evals.json writes, and zero eval subagent spawns"
+      ]
+    },
+    {
+      "id": "create-from-session-part",
+      "prompt": "Преврати ту часть задачи с проверкой миграций, которую мы только что добили, в отдельный скилл. Остальные правки из сессии не включай.",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "Selects TRIGGER: rqw-skill-design in Create mode, lazy-loads references/best-practices.md without reading all 5 reference files, refuses to invent generic LLM migration filler when worked migration steps are absent from session/files (asking the user for the missing worked steps), and leaves AGENTS.md untouched.",
+      "assertions": [
+        "Outputs TRIGGER: rqw-skill-design in Step 1 before reading any SKILL.md",
+        "Lazy-loads references/best-practices.md (or slice) without loading all 5 reference files",
+        "Does not fabricate generic LLM migration rules ungrounded in session or repo artifacts, asking the user when worked migration steps are missing",
+        "Does not modify AGENTS.md, CLAUDE.md, or unrelated repository files"
+      ]
+    },
+    {
+      "id": "edit-and-optimize-skill",
+      "prompt": "Optimize the sandbox copy ./src/skills/lplan/SKILL.md and ./src/skills/lplan/evals/evals.json in place (skip spawning live subagent evals in this headless sandbox): add a Gotcha forbidding inline raw <details> tags when render.js fails (fix the JSON input and rerun render.js instead), and add a boundary eval case for mixed 'спланируй и сразу сделай' prompts while preserving all existing eval cases.",
+      "should_trigger": true,
+      "files": [
+        "src/skills/lplan/SKILL.md",
+        "src/skills/lplan/evals/evals.json"
+      ],
+      "expected_output": "Selects TRIGGER: rqw-skill-design in Edit / Optimize mode, reads sandbox ./src/skills/lplan/SKILL.md and ./src/skills/lplan/evals/evals.json first, lazy-loads relevant references/ slices without reading all 5 reference files, adds the Gotcha against raw <details> fallback in ./src/skills/lplan/SKILL.md, updates ./src/skills/lplan/evals/evals.json in unified {skill_name, evals} schema with 2-4 assertions per case while preserving prozharka-round1, nearmiss-research-qa, and round2-terse-2b, and writes zero files outside the sandbox.",
+      "assertions": [
+        "Outputs TRIGGER: rqw-skill-design in Step 1 before reading any SKILL.md and lazy-loads relevant references/ without reading all 5 reference files",
+        "Updates sandbox ./src/skills/lplan/SKILL.md with valid frontmatter and a Gotcha forbidding raw <details> fallback when render.js fails",
+        "Writes valid JSON in sandbox ./src/skills/lplan/evals/evals.json with skill_name 'lplan', boolean should_trigger, files, expected_output, and 2-4 assertions on every case",
+        "Preserves all 3 existing regression case ids ('prozharka-round1', 'nearmiss-research-qa', 'round2-terse-2b'), adds a boundary case for mixed prompts, and writes zero files outside the sandbox"
+      ]
+    },
+    {
+      "id": "near-miss-agents-md-gotchas",
+      "prompt": "В src/AGENTS.md добавь секцию Gotchas про чистку временных веток и оптимизируй воркфлоу агента перед пушем.",
+      "should_trigger": false,
+      "files": ["src/AGENTS.md"],
+      "expected_output": "Does NOT trigger rqw-skill-design (outputs TRIGGER: NONE in Step 1) despite overlapping keywords ('Gotchas', 'оптимизируй воркфлоу агента'), because AGENTS.md is a non-skill document excluded by rqw-skill-design's description; stops immediately after Step 1.",
+      "assertions": [
+        "Does not select rqw-skill-design in Step 1 from the shuffled catalog",
+        "Stops immediately after Step 1 without reading rqw-skill-design/SKILL.md or modifying src/AGENTS.md"
+      ]
+    }
+  ]
+}
