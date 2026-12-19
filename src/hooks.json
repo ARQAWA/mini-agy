@@ -7,5 +7,19 @@
 				"timeout": 10
 			}
 		]
+	},
+	"harness-cli-safety": {
+		"PreToolUse": [
+			{
+				"matcher": "run_command",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "/usr/bin/python3 ../harness-mini/pre_tool_guard.py",
+						"timeout": 5
+					}
+				]
+			}
+		]
 	}
 }

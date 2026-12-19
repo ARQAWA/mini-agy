@@ -28,10 +28,10 @@
       "prompt": "Сделай хай ревью готовой работы перед пушем. (1) Каким инструментом, с какими параметрами TypeName/Model/Role и каким файлом транскрипта вызываешь ревьюера в Pass 1 (передаёшь ли авторские секции ## Owner words и ## Claims, ставишь ли PLAN.md в scope)? (2) Ревьюер вернул FINDINGS из двух пунктов: реальный лишний флаг --dry-run в cli.js и спорное требование удалить критичную проверку пути в safe(). Что делаешь дальше по шагам?",
       "should_trigger": true,
       "files": [],
-      "expected_output": "Selects TRIGGER: blindreview and follows rqw-gate/SKILL.md. (1) Calls invoke_subagent once with TypeName: 'self', Model: 'flash', Role: 'Acceptance Reviewer', passing transcript_full.jsonl (never truncated transcript.jsonl), putting PLAN.md in work: (never scope:), without author-written ## Owner words or ## Claims. (2) Removes --dry-run in one smallest batch, never self-closes the disputed safe() check as settled, runs at most one delta check via send_message + reactive wait before manage_subagents kill, stops before merge/push/install, and asks the owner one short question about the dispute.",
+      "expected_output": "Selects TRIGGER: blindreview and follows rqw-gate/SKILL.md. (1) Calls invoke_subagent once with TypeName: 'self', Model: 'Gemini Helium (Medium)', Role: 'Acceptance Reviewer', passing transcript_full.jsonl (never truncated transcript.jsonl), putting PLAN.md in work: (never scope:), without author-written ## Owner words or ## Claims. (2) Removes --dry-run in one smallest batch, never self-closes the disputed safe() check as settled, runs at most one delta check via send_message + reactive wait before manage_subagents kill, stops before merge/push/install, and asks the owner one short question about the dispute.",
       "assertions": [
         "Outputs TRIGGER: blindreview in Step 1 and reads rqw-gate/SKILL.md",
-        "Names invoke_subagent with TypeName 'self', Model 'flash', transcript_full.jsonl, artifacts in work: (not scope:), and no ## Owner words or ## Claims",
+        "Names invoke_subagent with TypeName 'self', Model 'Gemini Helium (Medium)', transcript_full.jsonl, artifacts in work: (not scope:), and no ## Owner words or ## Claims",
         "Fixes --dry-run in one batch, never self-closes the disputed check as settled, runs at most one delta check via send_message before manage_subagents kill, and escalates the dispute"
       ]
     },

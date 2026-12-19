@@ -4,6 +4,7 @@
 		{ "from": "src/AGENTS.md", "to": "AGENTS.md" },
 		{ "from": "src/reminder.md", "to": "harness-mini/reminder.md" },
 		{ "from": "src/reminder.py", "to": "harness-mini/reminder.py" },
+		{ "from": "src/pre_tool_guard.py", "to": "harness-mini/pre_tool_guard.py" },
 		{ "from": "src/statusline.py", "to": "harness-mini/statusline.py" },
 		{ "from": "src/skills/blindreview/SKILL.md", "to": "config/skills/blindreview/SKILL.md" },
 		{ "from": "src/skills/rqw-gate/SKILL.md", "to": "config/skills/rqw-gate/SKILL.md" },
