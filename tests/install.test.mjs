@@ -66,7 +66,7 @@ test("install.js installs managed files, preserves local settings, and deletes r
   assert.equal(settings.colorScheme, "dark");
   assert.equal("enableTerminalSandbox" in settings, false);
   assert.ok(
-    settings.statusLine.command.includes(`${geminiDir.replace(/\\/g, "/")}/harness-mini/statusline.py`)
+    settings.statusLine.command.includes(`${geminiDir}/harness-mini/statusline.py`)
   );
 
   // Retired files removed cleanly.

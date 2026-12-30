@@ -10,7 +10,7 @@ import sys
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
 SAFE_ID_RE = re.compile(r"^[A-Za-z0-9_-]+\Z")
 EFFORT = {"low": "lw", "medium": "md", "high": "hi", "xhigh": "xh", "max": "mx"}
-MODEL_WORD = {"sonnet": "sonn", "haiku": "haik", "hydrogen": "hydr", "flash": "flsh"}
+MODEL_WORD = {"flash": "flsh"}
 COMPACT = 400000
 RULE_BYTES_LIMIT = 24000
 TAIL_BYTES = 524288

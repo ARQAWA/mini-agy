@@ -6,7 +6,7 @@ import os
 import subprocess
 import sys
 
-from talk import BUDGET, LIMIT, MESSAGE_LIMIT, TAIL, extract_talk, read_steps, render_compaction_talk
+from talk import extract_talk, read_steps, render_compaction_talk
 
 COMPACTION_MARKER = "Context was just compacted."
 GIT_LINES = 50
@@ -25,13 +25,7 @@ def build_compaction_context(inp, full_steps, fallback_steps, full_path):
 		len(source_steps),
 	)
 	entries = extract_talk(source_steps[:cp_idx], is_full=is_full)
-	talk_text, whole = render_compaction_talk(
-		entries,
-		budget=BUDGET,
-		limit=LIMIT,
-		msg_limit=MESSAGE_LIMIT,
-		tail=TAIL,
-	)
+	talk_text, whole = render_compaction_talk(entries)
 
 	artifact_dir = str(inp.get("artifactDirectoryPath") or "")
 	plan_path = os.path.join(artifact_dir, "PLAN.md") if artifact_dir else ""

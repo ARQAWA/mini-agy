@@ -182,7 +182,7 @@ export function collectNeighbors(targetPath, targetName = "", homeSkillsDir = jo
 }
 
 // Workers never see the evals: they hold the expected answers.
-const EVALS = /(^|[\\/])evals(\.json)?([\\/]|$)/;
+const EVALS = /(^|\/)evals(\.json)?(\/|$)/;
 const copySkill = (from, to) => cpSync(from, to, { recursive: true, filter: src => !EVALS.test(relative(from, src)) });
 
 // The old skill for the baseline: `HEAD`, a git ref (`ref:folder` after a move), or a saved old file or folder.
@@ -198,7 +198,7 @@ function stageOldSkill(repoRoot, skillMdPath, destDir, old) {
 		return out;
 	}
 	const ref = old ?? "HEAD";
-	const tree = ref.includes(":") ? ref : ref + ":" + relative(repoRoot, skillDir).replaceAll("\\", "/");
+	const tree = ref.includes(":") ? ref : ref + ":" + relative(repoRoot, skillDir);
 	const list = Bun.spawnSync(["git", "-C", repoRoot, "ls-tree", "-r", "--name-only", tree]);
 	const files = list.exitCode === 0 ? list.stdout.toString().split("\n").filter(rel => rel && !EVALS.test(rel)) : [];
 	if (!files.includes("SKILL.md")) return null;
@@ -319,8 +319,7 @@ function brokenFiles(before, work) {
 // The script settles near-misses and the trigger of positive cases; their assertions stay with the reader.
 function verdict(item, res, target, diff, hide) {
 	if (!item.should_trigger) return res.trigger && res.trigger !== target && !res.tools.length && !diff ? "PASS" : "FAIL";
-	// JSON spells the backslashes of a Windows path twice.
-	const opened = res.tools.some(tool => JSON.stringify(tool.params).replaceAll("\\\\", "/").includes("cat/" + target + "/SKILL.md"));
+	const opened = res.tools.some(tool => JSON.stringify(tool.params).includes("cat/" + target + "/SKILL.md"));
 	if (hide) return opened ? "opened" : "FAIL";
 	return res.trigger === target && opened && !res.readBeforeTrigger ? "trigger ok" : "FAIL";
 }

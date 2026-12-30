@@ -10,7 +10,7 @@ const path = require("node:path");
 const { isDeepStrictEqual } = require("node:util");
 
 const fsp = fs.promises;
-const BACKUPS = ".agycli-backups";
+const BACKUPS = ".harness-mini-backups";
 const zshrc = path.join(os.homedir(), ".zshrc");
 
 const stat = file => fsp.lstat(file).catch(() => null);
@@ -53,11 +53,10 @@ function checkManifest(manifest) {
 }
 
 // A config fragment sets its top-level keys in the user's JSON file; every other key stays.
-// `{gemini}` in a fragment is the install directory with forward slashes.
+// `{gemini}` in a fragment is the install directory.
 // Returns null when the file already holds the fragment.
 async function mergeConfig(target, fragment, agentDir) {
-	const home = agentDir.replace(/\\/g, "/");
-	const values = JSON.parse(fragment, (_key, value) => (typeof value === "string" ? value.replaceAll("{gemini}", home) : value));
+	const values = JSON.parse(fragment, (_key, value) => (typeof value === "string" ? value.replaceAll("{gemini}", agentDir) : value));
 	const raw = ((await readText(target)) ?? "").replace(/^\uFEFF/, "").trim();
 	let current = {};
 	try {

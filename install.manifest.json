@@ -31,12 +31,6 @@
 		{ "from": "src/settings.json", "to": "antigravity-cli/settings.json" }
 	],
 	"remove": [
-		"config/skills/rqw-contract/SKILL.md",
-		"config/skills/rqw-qa/SKILL.md",
-		"config/skills/rqw-gate/lost.md",
-		"config/skills/rqw-gate/extra.md",
-		"harness-mini/reminder.js",
-		"harness-mini/statusline.js",
 		"config/skills/blindreview/SKILL.md",
 		"config/skills/rqw-gate/SKILL.md",
 		"config/skills/rqw-skill-design/references/specification.md",
