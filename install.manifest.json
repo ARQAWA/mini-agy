@@ -6,18 +6,25 @@
 		{ "from": "src/reminder.py", "to": "harness-mini/reminder.py" },
 		{ "from": "src/pre_tool_guard.py", "to": "harness-mini/pre_tool_guard.py" },
 		{ "from": "src/statusline.py", "to": "harness-mini/statusline.py" },
-		{ "from": "src/skills/blindreview/SKILL.md", "to": "config/skills/blindreview/SKILL.md" },
-		{ "from": "src/skills/rqw-gate/SKILL.md", "to": "config/skills/rqw-gate/SKILL.md" },
+		{ "from": "src/talk.py", "to": "harness-mini/talk.py" },
+		{ "from": "src/skills/dev-manifest/SKILL.md", "to": "config/skills/dev-manifest/SKILL.md" },
+		{ "from": "src/skills/test-principles/SKILL.md", "to": "config/skills/test-principles/SKILL.md" },
+		{ "from": "src/skills/tribunal/SKILL.md", "to": "config/skills/tribunal/SKILL.md" },
+		{ "from": "src/skills/tribunal/judge.md", "to": "config/skills/tribunal/judge.md" },
+		{ "from": "src/skills/council/SKILL.md", "to": "config/skills/council/SKILL.md" },
+		{ "from": "src/skills/council/advisor.md", "to": "config/skills/council/advisor.md" },
+		{ "from": "src/skills/continue/SKILL.md", "to": "config/skills/continue/SKILL.md" },
 		{ "from": "src/skills/rqw-skill-design/SKILL.md", "to": "config/skills/rqw-skill-design/SKILL.md" },
 		{ "from": "src/skills/rqw-skill-design/references/best-practices.md", "to": "config/skills/rqw-skill-design/references/best-practices.md" },
-		{ "from": "src/skills/rqw-skill-design/references/specification.md", "to": "config/skills/rqw-skill-design/references/specification.md" },
-		{ "from": "src/skills/rqw-skill-design/references/evaluating-skills.md", "to": "config/skills/rqw-skill-design/references/evaluating-skills.md" },
-		{ "from": "src/skills/rqw-skill-design/references/optimizing-descriptions.md", "to": "config/skills/rqw-skill-design/references/optimizing-descriptions.md" },
-		{ "from": "src/skills/rqw-skill-design/references/using-scripts.md", "to": "config/skills/rqw-skill-design/references/using-scripts.md" },
+		{ "from": "src/skills/rqw-skill-design/references/run-evals.md", "to": "config/skills/rqw-skill-design/references/run-evals.md" },
+		{ "from": "src/skills/rqw-skill-design/scripts/run.js", "to": "config/skills/rqw-skill-design/scripts/run.js" },
 		{ "from": "src/skills/lplan/SKILL.md", "to": "config/skills/lplan/SKILL.md" },
 		{ "from": "src/skills/lplan/fallback-render.html", "to": "config/skills/lplan/fallback-render.html" },
 		{ "from": "src/skills/lplan/scripts/render.js", "to": "config/skills/lplan/scripts/render.js" },
-		{ "from": "src/skills/inline-procedure/SKILL.md", "to": "config/skills/inline-procedure/SKILL.md" }
+		{ "from": "src/skills/lplan/spec.md", "to": "config/skills/lplan/spec.md" },
+		{ "from": "src/skills/lplan/check.md", "to": "config/skills/lplan/check.md" },
+		{ "from": "src/skills/inline-procedure/SKILL.md", "to": "config/skills/inline-procedure/SKILL.md" },
+		{ "from": "src/skills/web-discovery/SKILL.md", "to": "config/skills/web-discovery/SKILL.md" }
 	],
 	"config": [
 		{ "from": "src/hooks.json", "to": "config/hooks.json" },
@@ -29,7 +36,13 @@
 		"config/skills/rqw-gate/lost.md",
 		"config/skills/rqw-gate/extra.md",
 		"harness-mini/reminder.js",
-		"harness-mini/statusline.js"
+		"harness-mini/statusline.js",
+		"config/skills/blindreview/SKILL.md",
+		"config/skills/rqw-gate/SKILL.md",
+		"config/skills/rqw-skill-design/references/specification.md",
+		"config/skills/rqw-skill-design/references/evaluating-skills.md",
+		"config/skills/rqw-skill-design/references/optimizing-descriptions.md",
+		"config/skills/rqw-skill-design/references/using-scripts.md"
 	],
 	"env": {
 		"AGY_CLI_AUTO_COMPACT_OVERRIDE": "400K"

@@ -19,6 +19,16 @@
 						"timeout": 5
 					}
 				]
+			},
+			{
+				"matcher": "invoke_subagent|swarm|browser_.*|.*chrome-devtools.*",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "/usr/bin/python3 ../harness-mini/pre_tool_guard.py",
+						"timeout": 5
+					}
+				]
 			}
 		]
 	}

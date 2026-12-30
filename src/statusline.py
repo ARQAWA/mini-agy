@@ -199,30 +199,25 @@ def check_transcript(tpath, rem_marker):
 		if isinstance(step, dict):
 			steps.append(step)
 
-	# Check the latest fresh-turn owner message (skip mid-turn send-immediately inputs).
-	fresh_rem = None
-	fresh_model = False
-	prev = None
-	for step in steps:
-		stype = step.get("type")
-		if stype == "USER_INPUT" and step.get("source") == "USER_EXPLICIT":
-			is_turn_start = (
-				(prev is None and tail_offset == 0)
-				or (prev is not None and prev.get("type") == "PLANNER_RESPONSE" and not prev.get("tool_calls"))
-			)
-			if is_turn_start:
-				fresh_rem = False
-				fresh_model = False
-		elif fresh_rem is not None:
-			if stype == "SYSTEM_MESSAGE" and step.get("source") == "SYSTEM_SDK":
+	# Check the latest owner message (including mid-turn send-immediately inputs).
+	user_idx = -1
+	for i in range(len(steps) - 1, -1, -1):
+		step = steps[i]
+		if step.get("type") == "USER_INPUT" and step.get("source") == "USER_EXPLICIT":
+			user_idx = i
+			break
+	if user_idx >= 0:
+		saw_rem = False
+		saw_model = False
+		for step in steps[user_idx + 1:]:
+			if step.get("type") == "SYSTEM_MESSAGE" and step.get("source") == "SYSTEM_SDK":
 				content = str(step.get("content") or "")
 				if rem_marker in content or COMPACTION_MARKER in content:
-					fresh_rem = True
-			elif step.get("source") == "MODEL":
-				fresh_model = True
-		prev = step
-	if fresh_rem is False and fresh_model:
-		return "reminder skipped"
+					saw_rem = True
+			elif step.get("type") == "PLANNER_RESPONSE":
+				saw_model = True
+		if saw_model and not saw_rem:
+			return "reminder skipped"
 
 	if b'"CHECKPOINT"' in tail_raw:
 		after_cp = None
