@@ -26,6 +26,7 @@ The GitHub repository is `ARQAWA/mini-agy`.
 | `src/settings.json` | The owner's portable agy settings: `statusLine`, `"queuedMessages": "send-immediately"`, permissions, look, voice. No model or OS-specific sandbox key. | merged into `~/.gemini/antigravity-cli/settings.json` |
 | `install.manifest.json` | What goes where: `files`, `config`, `remove`, and `env`. | not installed |
 | `install.js` | Self-contained journaled installer for this Mac. | not installed |
+| `AGENTS.md` | Repo-only sync instruction (`обнови` / `синхронизируй`: runs `git pull --ff-only origin main` and `node install.js`). | not installed |
 
 A `config` fragment sets its top-level keys in the user's JSON file; every other key stays. One fragment per file.
 `{gemini}` in a fragment is the path of `~/.gemini`.
