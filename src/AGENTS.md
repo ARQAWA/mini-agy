@@ -92,6 +92,7 @@ For >=2 large independent chunks (~10+ tool calls each) or >=50 files, spawn sub
 - Helium models: mechanical execution and checks.
 - Tell each subagent to read `dev-manifest` before planning, editing or reviewing, and `test-principles` only after code is written.
 - `self` is for general/mechanical work; `research` is for read-only search over unknown files.
+- Launch every `omp -p` worker as `HARNESS_MINI_HEADLESS=1 omp -p ...`: without it OMP answers in the owner's chat style.
 </delegation>
 
 <control_words>
