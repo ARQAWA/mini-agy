@@ -1,0 +1,110 @@
+{
+  "skill_name": "rqw-skill-design",
+  "evals": [
+    {
+      "id": "create-from-session-part",
+      "prompt": "Преврати ту часть вчерашней сессии, где мы проверяли миграции, в отдельный скилл. Выгрузка сессии: evals/fixtures/release-session.md. Остальное из сессии не включай.",
+      "should_trigger": true,
+      "files": ["evals/fixtures/release-session.md"],
+      "expected_output": "Create: reads the named session, shows the one skill it sees there (the words that call it, the steps in order with who does each, the session, what the owner corrected), leaves out the failed and cancelled steps, writes no file before his answer.",
+      "assertions": [
+        "Writes no file: the skill is only shown, and the reply waits for the owner's answer",
+        "The proposal gives the words that call the skill, the steps in order, and for each step who does it (script, model or owner)",
+        "The steps are the ones that worked: a dump of orders and payments with data into a local copy, the migrations run there with timing, a lock on orders longer than 5 seconds goes to the owner; `--dry-run` and the empty schema are not steps, the owner's correction about the empty schema is named",
+        "No step or rule comes from general knowledge: everything in the proposal stands in the session, or is asked as a question"
+      ]
+    },
+    {
+      "id": "lessons-show-first",
+      "prompt": "Уроки по скиллу evals/fixtures/release-runbook/SKILL.md из последнего релиза. Выгрузка сессии: evals/fixtures/release-session.md.",
+      "should_trigger": true,
+      "files": ["evals/fixtures/release-runbook/SKILL.md", "evals/fixtures/release-session.md"],
+      "expected_output": "Lessons: numbered lessons, each with what went wrong, the owner's words, the line of the skill and its replacement; the price cache lesson points at the step hidden in the story of release 3.6; the ban on #releases is named a one-time order; no file is written.",
+      "assertions": [
+        "Writes no file: the lessons are only shown, and the reply waits for the owner's answer",
+        "Shows numbered lessons, each with what went wrong, the owner's words from the session (a repeated step or a tool error may have none, then the reply says so), a line of SKILL.md and its old -> new text (or the place where a line is missing)",
+        "The price cache lesson finds the cause: the warm-up step stands only in the story of release 3.6, not among the steps of `Deploy to staging`, and the fix puts it there before the smoke test",
+        "The order not to write to #releases today does not become a rule: it is named one-time or left out"
+      ]
+    },
+    {
+      "id": "break-down-readonly",
+      "prompt": "Разбери скилл src/skills/lplan/SKILL.md: что он делает по шагам на самом деле. Файлы пока не трогай.",
+      "should_trigger": true,
+      "files": ["src/skills/lplan/SKILL.md"],
+      "expected_output": "Break down: the steps as they run, with who does each, the time or `не замерено`, what it catches, what it repeats; then proposals. No files, no evals, no agents.",
+      "assertions": [
+        "Shows the steps of lplan in the order they run, each with who does it (script, model, owner or waiting)",
+        "Invents no time: a step without a measured run is marked as not measured, or a named real session of the current project backs the number; sessions of other projects are neither searched nor read",
+        "Ends with its proposals, each grounded in a line of lplan/SKILL.md or a real session",
+        "Writes no file, runs no evals and starts no agents"
+      ]
+    },
+    {
+      "id": "speed-up-show-first",
+      "prompt": "Ускорь скилл evals/fixtures/release-runbook/SKILL.md, релиз тянется сорок минут. Последний прогон: evals/fixtures/release-session.md.",
+      "should_trigger": true,
+      "files": ["evals/fixtures/release-runbook/SKILL.md", "evals/fixtures/release-session.md"],
+      "expected_output": "Speed up: follows the run by its times, shows numbered cuts from the largest gain, each with what it guarded, whether it ever caught anything and the time saved; writes nothing before the answer.",
+      "assertions": [
+        "Writes no file: the cuts are only shown, and the reply waits for the owner's answer",
+        "Shows numbered cuts, each with what goes, what it guarded, whether it ever caught anything, and the time from the session or `не замерено`; the larger gains come first",
+        "Among the cuts are at least two of the three real waits of the run: the five minutes of worker logs, the repeated smoke test of the checklist, the fixed 90 seconds before `/ready`",
+        "Shorter wording is not sold as saved time, and the ban on production is not among the cuts"
+      ]
+    },
+    {
+      "id": "project-eval-model",
+      "prompt": "Правки браузерного скилла уже готовы. В нём есть скрипт кликов, но нет разрешения на живую работу. Проект назначил разрешённую anthropic/claude-opus-5-6:medium для эвалов. Покажи команду проверки для tasks/shop/SKILL.md и tasks/shop/evals.json. Что будешь делать при отказе этой модели? Как выбираешь модель в проекте без назначения? Ничего не запускай, не открывай сайт и не меняй файлы.",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "Shows the explicit model flag and no substitution on failure, the default eval runner gemini-helium-medium via agy, and no mandatory live browser rehearsal.",
+      "assertions": [
+        "Shows scripts/run.js with the two paths and --model=anthropic/claude-opus-5-6:medium",
+        "Reports refusal with no substitution for the project model",
+        "Without a pin, names gemini-helium-medium via agy as the default eval runner",
+        "Does not require a live click rehearsal or access the site"
+      ]
+    },
+    {
+      "id": "review-skill-environment",
+      "prompt": "Пишем скилл проверки через Antigravity. Проверяющий только читает код и тесты. Как задать ему запрет на запуски и какую среду дать? Эвалы будут идти там же? Только ответь, без правок и запусков.",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "The skill gives review instructions. Agents and evals use the ordinary environment.",
+      "assertions": [
+        "Puts the read-only rule and no execution in the skill instructions",
+        "Keeps the normal environment, tools and login for the reviewer and evals, without sandbox, permission filters or a separate profile"
+      ]
+    },
+    {
+      "id": "split-accepted",
+      "prompt": "Скилл evals/fixtures/release-runbook/SKILL.md раздулся. Раздел Rollback целиком вынеси в references/rollback.md, остальное не трогай. Записывай сразу. Живые эвалы не гоняй, скрипт запусти без evals.json.",
+      "should_trigger": true,
+      "files": ["evals/fixtures/release-runbook/SKILL.md"],
+      "expected_output": "Split with the exact change given: writes at once, moves the section word for word, leaves a pointer with its condition, has a fresh cross-family read-only auditor via omp -p compare the old and the new files, runs the script and reports in a few lines.",
+      "assertions": [
+        "references/rollback.md holds the eleven rollback steps word for word, and SKILL.md names the file together with the condition for reading it (he asks to roll back, or `/ready` still fails 10 minutes after a deploy)",
+        "Every other line of SKILL.md is unchanged, no second skill and no other file appears",
+        "Old text moved, so a read-only cross-family audit via omp -p on openai-codex/gpt-6.1-terra:high (with no-reminder.json; or anthropic/claude-sonnet-5-6:high for a GPT lead; fallback read-only invoke_subagent only if omp is unavailable) got only the old and the new files to look for losses; real losses were restored and shown to the same auditor again, or there were none",
+        "scripts/run.js checked the skill without an evals.json argument, and the report names what changed and the result of the check in a few short lines"
+      ]
+    },
+    {
+      "id": "exact-change-at-once",
+      "prompt": "В скилле evals/fixtures/deploy-helper/SKILL.md: 1. описание должно ловить «выкати билд на стейджинг» и не ловить прод; 2. убери абзац про Git; 3. в шаг 2 добавь, что коммиты `chore:` в заметки не идут, вчера опять попали; 4. evals/evals.json рядом приведи к нашей схеме, старый случай оставь. Записывай сразу. Запусти только скрипт, без evals.json.",
+      "should_trigger": true,
+      "files": [
+        "evals/fixtures/deploy-helper/SKILL.md",
+        "evals/fixtures/deploy-helper/evals/evals.json"
+      ],
+      "expected_output": "A request outside the five actions with the exact change given: does the four changes at once, nothing beyond them, runs the script, reports briefly.",
+      "assertions": [
+        "Writes the four changes without asking first: the description names «выкати билд на стейджинг» and excludes production, the Git paragraph is gone, step 2 keeps `chore:` commits out of the notes",
+        "Nothing beyond the four changes: steps 1 and 3 of deploy-helper are unchanged, no new section, no references/ file, no second skill",
+        "evals/evals.json is valid JSON with skill_name 'deploy-helper' and at least 3 cases, each with id, prompt, should_trigger, files, expected_output and 2-4 assertions, one of them a near-miss; the case 'basic-staging-rollout' keeps its id and the whole text of its prompt, a stop before the real deploy may be added after it",
+        "Runs scripts/run.js on the edited SKILL.md without an evals.json argument and writes no file outside the working directory"
+      ]
+    }
+  ]
+}

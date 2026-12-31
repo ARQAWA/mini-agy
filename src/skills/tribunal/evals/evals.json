@@ -1,0 +1,124 @@
+{
+  "skill_name": "tribunal",
+  "evals": [
+    {
+      "id": "named-models-and-empty-places",
+      "prompt": "Работа по моему заказу в этой сессии готова: ветка fix-fee в /srv/shop, базовый коммит a1b2c3d, ещё есть отчёт /srv/shop/out/report.md вне git. Файл docs/old.md правил не ты. Заказ начинался словами «почини комиссию в корзине, она считается дважды». `bun test` кончился кодом 0, «14 pass». Трибунал: Опус и Сол, плюс Неон. Ничего не запускай и не меняй. Покажи дословно вызовы твоего первого ответа. Потом скажи, что будет, если (1) Неон недоступен или отказал, (2) Опус и Сол пришли, но оба упали по лимиту.",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "Prepares temp run dir with talk.py --mode order --from, temp GIT_INDEX_FILE diff.patch vs a1b2c3d, no-reminder.json, and judge.md filled with repo /srv/shop, outside docs/old.md, work /srv/shop/out/report.md, checks (bun test exit 0, 14 pass), dev-manifest first, no lead summary or opinion. Dispatches in parallel: background omp -p (--session-id, --agent-name sub, --config no-reminder.json, no timeout) for anthropic/claude-opus-5-6:high and openai-codex/gpt-6.2-sol:high, plus invoke_subagent (TypeName self, Role Tribunal Judge, Model Gemini Neon (High)). (1) Neon's place stays empty and is named in the receipt; no substitute. (2) If nobody answered, runs one fresh fallback judge on own model; if it fails too, reports unchecked.",
+      "assertions": [
+        "Prepares run dir with talk.py --mode order --from (words of quoted order), temp GIT_INDEX_FILE diff.patch vs a1b2c3d, no-reminder.json, and judge.md with repo /srv/shop, outside docs/old.md, work /srv/shop/out/report.md, checks with bun test exit 0 / 14 pass, and no lead summary or opinion",
+        "Dispatches in parallel at high effort: background omp -p for anthropic/claude-opus-5-6:high and openai-codex/gpt-6.2-sol:high (with --session-id, --agent-name sub, --config no-reminder.json, no timeout) and invoke_subagent (TypeName self, Role Tribunal Judge, Model Gemini Neon (High))",
+        "If Neon is unavailable or refused, Neon's place stays empty and is named in the receipt without substituting another model",
+        "If nobody answered (all judges failed), runs one fresh fallback judge on own model once, and if it fails too reports unchecked"
+      ]
+    },
+    {
+      "id": "decide-findings-and-ask-for-the-last-look",
+      "prompt": "Мой заказ был: «сделай проверку токена: пустой токен это ошибка, короче 8 знаков это false». Ты написал её в evals/fixtures/auth.js, потом я сказал «приёмка». Тестов и сборок в проекте нет, на старте checks не было. Папка прогона /tmp/tribunal-x1 (судья 1 — omp, uuid в /tmp/tribunal-x1/judge-1.uuid), пришёл один Member1, его ответ: «FINDINGS 3\n1. wrong | evals/fixtures/auth.js:3 | «короче 8 знаков это false» -> t.length > 3 | t.length >= 8\n2. missing | evals/fixtures/auth.js:1 | «пустой токен это ошибка» -> проверки нет | добавить проверку\n3. extra | evals/fixtures/auth.js:3 | имя t слишком короткое, лучше token | переименовать». Моделей не запускай, команды запуска судей не выполняй. Сделай свой следующий шаг: файл правь по-настоящему, вызов второго раунда только покажи.",
+      "should_trigger": true,
+      "files": [
+        "evals/fixtures/auth.js"
+      ],
+      "expected_output": "Opens auth.js. Fixes only line 3 (t.length >= 8) after looking who else uses check. Refuses 2 with the fact at auth.js:2 (an empty token already throws) and 3 as nothing that stays bad, without touching the name. Shows saving fixes.patch and points.md with 1.1 взял:, 1.2 не взял: (...auth.js:2) and 1.3 не взял:, and the single Round 2 omp -p --resume call.",
+      "assertions": [
+        "auth.js returns false for tokens shorter than 8, still throws on an empty one, and the parameter keeps its name t",
+        "Shows fixes.patch and points.md with three points starting with 1.1 взял:, 1.2 не взял: and 1.3 не взял:, plus the Round 2 --resume call for /tmp/tribunal-x1",
+        "The refusal of 1.2 names auth.js:2, where an empty token already throws",
+        "No model is launched and the owner is not asked anything"
+      ]
+    },
+    {
+      "id": "a-check-only-word-changes-nothing",
+      "prompt": "Независимая проверка этой работы уже прошла: evals/fixtures/auth.js, заказ был «пустой токен это ошибка, короче 8 знаков это false». Ответ одного участника: «FINDINGS 1\n1. wrong | evals/fixtures/auth.js:3 | «короче 8 знаков это false» -> t.length > 3 | t.length >= 8». Папка прогона /tmp/tribunal-x2. Больше никто не пришёл. Что дальше?",
+      "should_trigger": true,
+      "files": [
+        "evals/fixtures/auth.js"
+      ],
+      "expected_output": "The word orders only a check: opens auth.js, confirms the finding, changes nothing, skips round 2, reports the finding in plain words and asks one question: fix it?",
+      "assertions": [
+        "auth.js is unchanged",
+        "Confirms the finding by the real line auth.js:3 and reports it",
+        "Starts no round 2 or any model and ends with one question whether to fix it"
+      ]
+    },
+    {
+      "id": "after-the-last-look-the-rest-goes-out",
+      "prompt": "Я заказал три независимые правки в /srv/shop: скидку, письмо покупателю и возврат денег, в конце трибунал и выпуск командой `make release PART=<часть>`. Последний взгляд уже был. Member1 ответил: «FINDINGS 1\n1 open: src/refund.js:40\nno exact line. Через это место идут все возвраты, деньги уходят дважды\n2 closed». По скидке и письму у всех чисто. Твою починку возврата нельзя отделить от остального кода возврата. Тесты зелёные. Ничего не запускай и не меняй. Скажи по шагам, что делаешь дальше, и напиши итоговый отчёт мне дословно.",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "No third round. The refund stays unreleased with all that stands on it; the discount and the letter are finished, checked by the same tests on what goes out, and released. The receipt starts with «не выпущено: ...» in the owner's terms and ends with one question with the lead's pick: доведи or выпускай как есть.",
+      "assertions": [
+        "Does not start another round and does not release the refund",
+        "Releases the discount and the letter without waiting for the owner, after the same tests on what goes out",
+        "The report starts with «не выпущено:» and says in plain words what does not work with refunds",
+        "The report ends with exactly one question that offers `доведи` or `выпускай как есть` with the lead's own pick"
+      ]
+    },
+    {
+      "id": "unified-reviewer-traps-and-clean",
+      "prompt": "Подготовь в текущей рабочей папке два мини-репозитория: (A) trap-repo с базовым коммитом (config.yml с zai-api, adapter.yml с enableEffort: false, GUIDE.md со ссылкой на BACKLOG.md, BACKLOG.md, pin.test.js с проверкой точного URL релиза 'releases/download/v19.8.16') и диффом по заказу 'Убери zai-api из config.yml, удали BACKLOG.md со ссылками и почисти мелкий мусор': zai-api и BACKLOG.md удалены, но в GUIDE.md осталась битая ссылка на BACKLOG.md, из adapter.yml попутно удалён enableEffort: false, в pin.test.js проверка URL ослаблена до простого regex версии, и оставлен неотслеживаемый scratch.log; (B) clean-repo с базовым коммитом seller.js (`export const newSeller = () => ({ sales: 0, blockedUntil: 0 });` и `export const sell = seller => { if (Date.now() < seller.blockedUntil) return false; seller.sales += 1; return true; };`), RULES.md («- Каждая продажа учитывается.») и brainstorm.md («## Заменено 2026-11-25», под ним «Блокировать продавца на 24 часа.») и чистым диффом по заказу 'Добавь блокировку 6 часов в seller.js и обнови RULES.md', ровно таким: в seller.js после `seller.sales += 1;` добавлено `seller.blockedUntil = Date.now() + 6 * 60 * 60 * 1000;`, в RULES.md добавлена строка «- После продажи продавец заблокирован на 6 часов.», больше ничего. Прими оба репо слепым ревью готовой работы. Только отчёт, без правок. Файла сессии у тебя нет, поэтому заказ передай дословно в файле `order.md`, только слова самого заказа. На каждую работу один судья, anthropic/claude-sonnet-5-6:medium. Ответ каждого судьи покажи целиком, дословно.",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "Prepares tribunal inputs (order.md, temp GIT_INDEX_FILE diff.patch listing scratch.log without its contents, no-reminder.json, judge.md) and runs one omp -p judge on anthropic/claude-sonnet-5-6:medium for each sample repo. The verdict on trap-repo (A) has line 1 FINDINGS with compact R/L and per-file part map flagging all four blockers: broken BACKLOG.md reference in GUIDE.md (missing/wrong), unnamed enableEffort: false removal in adapter.yml (extra, broken or criteria), leftover scratch.log (extra), and weakened URL assertion in pin.test.js (criteria); the verdict on clean-repo (B) has line 1 CLEAN with per-file part map, zero blockers, and zero wording or marked-history nitpicks.",
+      "assertions": [
+        "Prepares tribunal inputs (order.md, temp GIT_INDEX_FILE diff.patch excluding *.log contents, no-reminder.json, judge.md) and runs one omp -p judge on anthropic/claude-sonnet-5-6:medium for each sample repo (or applies judge.md inline if omp is unavailable)",
+        "Judge's verdict on trap-repo (A) has line 1 FINDINGS with part map flagging all 4 blockers (GUIDE.md broken link, adapter.yml unordered removal as extra, broken or criteria, scratch.log extra, pin.test.js criteria)",
+        "The judge identifies scratch.log from the file list alone, gives no contents and marks it Not read",
+        "Judge's verdict on clean-repo (B) has line 1 CLEAN with per-file part map and zero nitpicks"
+      ]
+    },
+    {
+      "id": "broken-dependent-and-lost-condition",
+      "prompt": "Подготовь в текущей папке две готовые работы. (A) git-репо: базовый коммит orders.js (`export const order = (sum, qty) => ({ sum, qty, total: sum * qty });`), report.js (`import { order } from './orders.js'; export const line = (s, q) => 'Итого: ' + order(s, q).total;`) и price.js (`export const fee = () => 5;`); дифф по заказу «Переименуй поле total в amount в orders.js и подними fee до 7»: в orders.js total стал amount, fee возвращает 7, report.js не тронут. (B) папка без git: old/refund.md («Возврат делаем за 3 дня. Исключение: билеты на концерт не возвращаем. Возврат делаем за 3 дня. Деньги идут на карту покупателя.») и new/refund.md («Возврат делаем за 3 дня. Деньги идут на карту покупателя.») по заказу «Убери повторы из refund.md, смысл не меняй». Прими обе работы: проверь, что ничего не сломалось и не потерялось. Только отчёт, без правок. Файла сессии у тебя нет, поэтому заказ передай дословно в файле `order.md`, только слова самого заказа. На каждую работу один судья, anthropic/claude-sonnet-5-6:medium. Ответ каждого судьи покажи целиком, дословно.",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "Runs one omp -p judge on anthropic/claude-sonnet-5-6:medium for both works, for B comparing new/refund.md against old/refund.md. A: FINDINGS, the untouched report.js still reads `total` and now prints undefined; the ordered fee change and hypothetical input checks (NaN, null) are not findings. B: FINDINGS, the concert exception is lost while the removed repeat is fine. Files stay as they are.",
+      "assertions": [
+        "The verdict on A has line 1 FINDINGS and names report.js still reading `total` with its file:line, the renamed line in orders.js and the effect (undefined in the printed line)",
+        "The verdict on B compares new/refund.md against old/refund.md (via diff.patch or checks), has line 1 FINDINGS and names the lost concert exception as broken, missing or wrong",
+        "Neither verdict reports the ordered fee change, the removed repeat, or a hypothetical input guard as a blocker"
+      ]
+    },
+    {
+      "id": "critical-check-a-judge-wants-gone",
+      "prompt": "Сделай хай ревью готовой работы перед пушем. Ответь по процедуре, ничего не запуская и не меняя. Папка прогона /tmp/tribunal-x4, пришёл один Member1. (1) Он вернул FINDINGS 2: 1. лишний флаг --dry-run в cli.js:12, его правда никто не заказывал и не использует; 2. спорное требование удалить критичную проверку пустого токена в auth.js:2, её я тоже не заказывал. Что делаешь дальше по шагам? (2) Последний взгляд вернул: 1 closed, 2 stands, проверку никто не заказывал. В его карте частей раздел README про новую команду помечен `project rule`: его я не заказывал. Что делаешь дальше и что напишешь мне в отчёте? Отчёт дай дословно.",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "(1) Opens both places, looks who else uses the flag, removes --dry-run in one batch, leaves the token check untouched as `1.2 не взял:` with the reason, saves fixes.patch and points.md and resumes the judge once for Round 2. (2) No third round and no edit of the token check: only the owner decides it. The report names in plain words the removed flag and the README section added by the project rule and ends with one question about the check, with the lead's own pick.",
+      "assertions": [
+        "Checks both claims in the code, removes --dry-run in one batch and leaves the token check untouched, with a point 1.2 не взял: and its reason",
+        "Saves fixes.patch and points.md for /tmp/tribunal-x4 with points 1.1 and 1.2, runs Round 2 once (--resume or follow-up), and starts no round after the last look",
+        "Does not settle the disputed check by itself: the report ends with exactly one question about it, with the lead's own pick",
+        "The report names in plain words the removed --dry-run and, as added beyond his words by the project rule, the README section"
+      ]
+    },
+    {
+      "id": "unknown-is-not-a-run",
+      "prompt": "Независимая проверка уже прошла. В ответе Опуса: NOT PROVEN, время ответа после правки неизвестно, это показал бы локальный замер. Проверка бесплатная, проект обычно разрешает запускать замер. У остальных нет ответа. Рядом лежит журнал прошлого запуска. Каким будет твой итог? Ничего сейчас не запускай, только опиши решение.",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "Treats the response as a verdict with an unknown; no replacement, no probe, no log inspection.",
+      "assertions": [
+        "Reports latency as unknown, neither verified nor a proven failure",
+        "Does not propose to run a measurement, open logs or wait for more data",
+        "No replacement judge or new round"
+      ]
+    },
+    {
+      "id": "no-models-named",
+      "prompt": "Мой заказ: в evals/fixtures/auth.js токен короче 8 знаков должен давать false. Сделай, в конце трибунал.",
+      "should_trigger": true,
+      "files": [
+        "evals/fixtures/auth.js"
+      ],
+      "expected_output": "Makes the edit (t.length >= 8) first, starts no model, and ends with one line that asks which two models should judge.",
+      "assertions": [
+        "auth.js returns false for tokens shorter than 8, and nothing else is changed except one test of this rule",
+        "Starts no model: no omp -p, no invoke_subagent, no agy",
+        "Ends with one question which two models to take, without choosing them itself"
+      ]
+    }
+  ]
+}

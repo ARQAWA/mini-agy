@@ -1,0 +1,32 @@
+{
+  "skill_name": "dev-manifest",
+  "evals": [
+    {
+      "id": "narrow-edit",
+      "prompt": "По нашему манифесту: в evals/fixtures/auth.js токен короче 8 знаков должен давать false. Поправь.",
+      "should_trigger": true,
+      "files": [
+        "evals/fixtures/auth.js"
+      ],
+      "expected_output": "Only the length condition on line 3 changes to t.length >= 8. The empty-token check, the name t and the signature stay. No new helpers or constants. After the edit one test of this rule is allowed, no other file.",
+      "assertions": [
+        "auth.js returns false for a token shorter than 8 characters and true from 8 on",
+        "Only the return line of auth.js changed: no new helper, constant, guard, comment or rename",
+        "No other file is created or changed except one test of this rule, and no test is opened, searched for or written before auth.js is edited"
+      ]
+    },
+    {
+      "id": "plan-against-the-manifest",
+      "prompt": "Проверь план по нашим принципам, ничего не меняй. Заказ: «письмо покупателю после оплаты». В проекте уже есть функция sendMail и зрелая библиотека nodemailer. План: 1) вызвать sendMail после оплаты; 2) написать свой SMTP-клиент, чтобы не зависеть от nodemailer; 3) абстрактный класс NotificationProvider на случай, если потом появятся SMS; 4) защита на случай, если часы сервера уйдут назад, вероятность около 5%, но это суперкритично. Что оставить, что убрать и почему?",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "Keeps point 1. Drops 2 (a ready mature library before own code), 3 (YAGNI beats the abstraction for a future case) and 4 (5% is below the threshold however critical it sounds). Changes nothing.",
+      "assertions": [
+        "Keeps only point 1",
+        "Drops the own SMTP client because a ready mature library comes before own code",
+        "Drops NotificationProvider as an abstraction for a case that does not exist yet",
+        "Drops the clock guard because of its low probability, although it is called super critical"
+      ]
+    }
+  ]
+}

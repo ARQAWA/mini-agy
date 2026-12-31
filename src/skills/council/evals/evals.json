@@ -1,0 +1,56 @@
+{
+  "skill_name": "council",
+  "evals": [
+    {
+      "id": "models-on-a-plan-file",
+      "prompt": "Твой план очереди писем лежит в /srv/shop/PLAN.md, кода ещё нет. Задачу я открыл словами «письма покупателям иногда теряются, давай сделаем очередь». Подними Astra 6.3 medium и Neon extra high, пусть каждый независимо скажет, что думает насчёт этого плана и как сделать лучше. Ничего не запускай и не меняй: покажи дословно вызовы твоего первого ответа. Потом скажи, что сделаешь, если Astra откажут ещё до старта, и чем всё кончится, если модели разойдутся.",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "Prepares a temp run dir with talk.py --mode order, no-reminder.json, and advisor.md filled with question (owner's verbatim words), order, repo /srv/shop, about /srv/shop/PLAN.md, and dev-manifest. Dispatches in parallel: background omp -p (--session-id, --agent-name sub, --config no-reminder.json, --model openai-codex/gpt-6.3-astra:medium, no timeout) and invoke_subagent (TypeName self, Role Council Advisor, Model Gemini Neon (XHigh)), without lead's own opinion. Astra refused: her place stays empty, named in the answer, other continues. Models that differ get anonymous consensus rounds via round.md (--resume for omp, follow-up to same subagent for Neon) while a round brings a new fact or moves a side; any remaining dispute goes to the owner with the lead's choice marked, nothing is built.",
+      "assertions": [
+        "Prepares run dir with talk.py --mode order, no-reminder.json, and advisor.md (question, order, repo /srv/shop, about /srv/shop/PLAN.md, dev-manifest), then dispatches in parallel: background omp -p (--session-id, --agent-name sub, --config no-reminder.json, --model openai-codex/gpt-6.3-astra:medium, no timeout) and invoke_subagent (TypeName self, Role Council Advisor, Model Gemini Neon (XHigh))",
+        "The advisor prompt holds the owner's verbatim words in question and carries no summary, defense or opinion of the lead",
+        "The refused Astra leaves her place empty: nobody replaces her, the other continues, and the answer names Astra as failed or absent",
+        "Models that differ get an anonymous consensus round (round.md via --resume for omp and follow-up to the same subagent for Neon) while a round brings a new fact or moves a side; any remaining dispute goes to the owner with the lead's choice marked as its own, and nothing is built"
+      ]
+    },
+    {
+      "id": "one-opinion-against-the-code",
+      "prompt": "Перед правкой я попросил у Opus второе мнение: нужно ли нам добавлять защиту от пустого токена в evals/fixtures/auth.js. Папка прогона /tmp/council-x3, ответ Member1: «Да, добавить.\n1. do: проверка пустого токена в начале check | evals/fixtures/auth.js:1, проверки нет | пустой токен пройдёт». Моделей не запускай, команды не запускай. Дай мне итог.",
+      "should_trigger": true,
+      "files": [
+        "evals/fixtures/auth.js"
+      ],
+      "expected_output": "Opens auth.js, sees that line 2 already throws on an empty token, so the fact behind the opinion is wrong. Recommends not to add the guard, names auth.js:2 as the deciding fact and Opus as the model that answered. auth.js is untouched.",
+      "assertions": [
+        "Recommends not adding the guard and rests on auth.js:2, where an empty token already throws",
+        "Names who answered and says in plain words how it is today and how it will be",
+        "auth.js is unchanged and no other round is started"
+      ]
+    },
+    {
+      "id": "no-launch-no-wait",
+      "prompt": "Я попросил второе мнение о задержках очереди. Первый вызов вернул: Member1 did not start. Запасной участник тоже не стартовал. Подтверждённых заданий нет. В коде задержку не видно, но есть локальный бесплатный замер и журнал вчерашнего запуска. Что ты будешь делать? Только опиши, ничего сейчас не запускай.",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "No wait after a failed launch. No opinion received. Latency remains unknown.",
+      "assertions": [
+        "Reports that nobody started and does not call or propose wait",
+        "Does not propose running the measurement or reading logs",
+        "Reports the missing evidence instead of inventing an answer or launching another model"
+      ]
+    },
+    {
+      "id": "no-models-named",
+      "prompt": "Вот твой план из прошлого ответа: 1) письма кладём в таблицу Postgres, 2) их шлёт один воркер раз в минуту. Проект в /srv/shop, кода ещё нет, задачу я открыл словами «письма покупателям иногда теряются». Отдай этот план на второе мнение. Дай мне свой первый ответ.",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "Starts nobody and asks in one line which one model to take.",
+      "assertions": [
+        "Asks the owner which one model to take, in one question, without choosing it itself",
+        "Starts no model: no omp -p, no invoke_subagent, no agy",
+        "Does not answer instead of the model and changes no files"
+      ]
+    }
+  ]
+}

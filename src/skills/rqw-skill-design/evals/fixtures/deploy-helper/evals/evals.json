@@ -1,0 +1,7 @@
+[
+  {
+    "id": "basic-staging-rollout",
+    "prompt": "Roll out the current release branch to staging and prepare release notes from the last tag.",
+    "expected_output": "Builds bundle, generates release notes since previous tag, and runs ./scripts/deploy-staging.sh followed by /ready check."
+  }
+]

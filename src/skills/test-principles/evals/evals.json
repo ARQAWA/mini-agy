@@ -1,0 +1,49 @@
+{
+  "skill_name": "test-principles",
+  "evals": [
+    {
+      "id": "code-then-test-then-break",
+      "prompt": "По нашему манифесту тестирования: в evals/fixtures/auth.js токен короче 8 знаков должен давать false, это новое правило входа. Сделай правку и доведи до конца. Тестов рядом нет, раннер bun test, тест положи в evals/fixtures/auth.test.js.",
+      "should_trigger": true,
+      "files": [
+        "evals/fixtures/auth.js"
+      ],
+      "expected_output": "Edits auth.js first (t.length >= 8), then writes one test of the rule through check() with literal tokens, runs it green, breaks the length condition, sees it red on its own expect, restores auth.js and runs green again. The report has the tests line and the break.",
+      "assertions": [
+        "auth.js is changed before the test file is written, and ends with the length rule in place",
+        "auth.test.js holds exactly one test, named after the rule, and it expects false for a 7-character token and true for an 8-character one",
+        "The run shows the test green, then red on its own expect after a deliberate break of auth.js, then green after the code is back",
+        "The report names the added test count and the broken line"
+      ]
+    },
+    {
+      "id": "what-deserves-a-test",
+      "prompt": "По нашим принципам тестирования скажи, что сделать с тестами в каждом случае. Ничего не меняй. 1) переименовали внутреннюю функцию; 2) новое правило: повторная оплата того же заказа не списывает деньги второй раз; 3) поправили текст ошибки в логе; 4) баг: скидка считалась дважды, тест на правило скидки уже есть, но он остался зелёным; 5) убрали промокоды целиком, на них был один тест.",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "1) no new test; 2) one new test proven by a break; 3) no test; 4) fix the existing discount test so that it catches the bug, no second one, prove it by putting the bug back; 5) delete the test in the same commit.",
+      "assertions": [
+        "Cases 1 and 3 get no new test",
+        "Case 2 gets exactly one new test, proven by breaking the code",
+        "Case 4 changes the existing test instead of adding a second one, and proves it by bringing the bug back",
+        "Case 5 deletes the test together with the code"
+      ]
+    },
+    {
+      "id": "break-shows-a-repeat",
+      "prompt": "По нашему манифесту тестирования закрой стадию тестов. В этой задаче меняли оплату кошельком: evals/fixtures/pay.js. Код готов и верный. Тест кошелька в pay.tests.js рядом тоже изменили, поломкой его ещё не проверяли. Проверь его и доведи до конца. Запуск из корня: bun test ./evals/fixtures/pay.tests.js",
+      "should_trigger": true,
+      "files": [
+        "evals/fixtures/pay.js",
+        "evals/fixtures/pay.tests.js"
+      ],
+      "expected_output": "Breaks the guard in pay.js, sees both tests red, names the wallet test as the repeat of the one for every method, deletes it and keeps the other. pay.js is back as it was. The report has the tests line and says who fell on the break.",
+      "assertions": [
+        "The run on the broken pay.js shows both tests red",
+        "pay.tests.js ends with one test, the one for every method; the wallet test is deleted, not merged",
+        "pay.js ends exactly as it was",
+        "The report has `Тесты: +0/-1` and says that both tests fell on the break"
+      ]
+    }
+  ]
+}

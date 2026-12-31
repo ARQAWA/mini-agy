@@ -24,7 +24,8 @@
 		{ "from": "src/skills/lplan/spec.md", "to": "config/skills/lplan/spec.md" },
 		{ "from": "src/skills/lplan/check.md", "to": "config/skills/lplan/check.md" },
 		{ "from": "src/skills/inline-procedure/SKILL.md", "to": "config/skills/inline-procedure/SKILL.md" },
-		{ "from": "src/skills/web-discovery/SKILL.md", "to": "config/skills/web-discovery/SKILL.md" }
+		{ "from": "src/skills/web-discovery/SKILL.md", "to": "config/skills/web-discovery/SKILL.md" },
+		{ "from": "src/skills/web-discovery/references/watch.md", "to": "config/skills/web-discovery/references/watch.md" }
 	],
 	"config": [
 		{ "from": "src/hooks.json", "to": "config/hooks.json" },

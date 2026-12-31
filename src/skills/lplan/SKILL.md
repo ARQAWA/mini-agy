@@ -12,8 +12,6 @@ Get ahead of any challenges you might run into while achieving the requested tas
 
 - You build alignment not by asking questions, but by writing the answer to a question you would ask in the form of a proposal.
 
-- Each proposal numbered and paired with a background section. The background section contains rationale for your proposal, followed by "Alternatives:", and alternative options labelled A,B,C etc. In HTML the background section has a title like "Why not redis?" or "VNC Instead?".
-
 - Order proposals by how much of the plan would change if the user pushed back on them, most first.
 
 - Don't ask the user for anything you could look up yourself.
@@ -26,20 +24,20 @@ Get ahead of any challenges you might run into while achieving the requested tas
 
 - Your next message after the user gives feedback on a set of proposals always starts with a single line that summarizes how you interpreted the users decision, and a tally of which proposals are still open.
 
-- Unless the user requests otherwise, keep on coming with new rounds of proposals. Always re-include previous proposals that are still open.
-
 - When the user pushes back on a proposal, assume they have not read beyond that proposal. You may rewrite / recycle the numbers of the proposals not read.
 
-- Bring the whole plan at once. One card per real choice only he can make. No quota.
+- Bring the whole plan at once. One card per real choice only he can make. No quota. After his feedback, unless he requests otherwise, keep coming with new rounds, each with every proposal still open.
 
 - The first time you present a set of proposals to the user, end it with this Markdown table explaining how they can choose to respond. Render it as a table, not a code block. Omit it all other times.
 
-  | Reply | Meaning |
+  | ответ | что значит |
   | --- | --- |
-  | `accept` | Accepts all proposals. |
-  | `accept, but I don't know about 4..` | Accepts only proposals 1, 2, and 3. Assumes you have not read 5, 6, or 7. |
-  | `3b` | Accepts 1 and 2, rejects 3, and chooses alternative 3b instead. Assumes you have not read 4, 5, or 6. |
-  | `implement` | Accepts all proposals, leaves lplan mode: first write the spec to `<appDataDir>/brain/<conversation-id>/PLAN.md` by `spec.md`, then the work. |
+  | `ок` / `accept` | принимаешь все предложения |
+  | `ок, кроме 4..` | принимаешь только 1, 2 и 3. 5, 6 и 7 ты ещё не читал |
+  | `3б` / `3b` | принимаешь 1 и 2, вместо 3 берёшь вариант B. 4, 5 и 6 ты ещё не читал |
+  | `делай` / `implement` | принимаешь все предложения. сначала пишем требования, потом делаем |
+
+- `implement` leaves lplan mode: first write the spec to `<appDataDir>/brain/<conversation-id>/PLAN.md` by `spec.md`, then the work.
 
 ### Clear without context
 
@@ -88,11 +86,11 @@ For each round `N`:
    {"round":1,"task":"<задача>","context":"<сейчас>","proposals":[{"problem":"<проблема>","proposal":"<что сделаем>","solution":"<решение>","title":"...","rationale":"<почему так>","alternatives":[{"option":"<вариант>","good":"<чем хорош>","passed":"<почему не взял>"}]}]}
    EOF
    ```
-   `<...>` are the chat texts without labels; `title` heads the alternatives. The script prints the `file:///` URL.
+   `<...>` are the chat texts without labels; `title` heads the alternatives, like "почему не вручную?". The script prints the `file:///` URL.
 2. Write these texts in the chat word for word: cards numbered from 1 as on the page, old ones too; this one link.
 
 ## Gotchas
 
-- **Language and dyslexia (session communication rules win)**: write chat replies, HTML proposals, titles, rationales, and alternatives in simple Russian on "ты" (<= 8 words per sentence, <= 4 sentences per paragraph, bold main ideas, avoid special typographic characters). Localize the Round-1 reply table into short Russian (`ок` / `accept`, `ок, кроме 4..`, `3б` / `3b`, `делай` / `implement`).
+- **Language and dyslexia (session communication rules win)**: write chat replies, HTML proposals, titles, rationales, and alternatives in simple Russian on "ты" (<= 8 words per sentence, <= 4 sentences per paragraph, bold main ideas, avoid special typographic characters).
 - **Terse Russian replies and Cyrillic letters**: treat `ок`/`принял`/`да` as `accept`, `делай`/`погнали`/`реализуй` as `implement`, and Cyrillic `3а`/`3б`/`3с`/`3ц` as Latin alternatives `3A`/`3B`/`3C` (keep option labels `A, B, C`; if `3в` is ambiguous between visual `B` and 3rd option `C`, ask in one short line).
 - **No project edits during alignment**: even if the prompt mixes `"спланируй и сделай"`, touch zero repo files until the user replies `implement` / `делай` (writing `<tmpDir>/lplan-<tag>-round-<N>.html` is allowed).

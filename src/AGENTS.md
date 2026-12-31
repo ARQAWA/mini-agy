@@ -49,7 +49,6 @@ Execution limits below apply to every task.
 - Each action below requires an explicit instruction.
   Only user or applicable project instructions count.
   Without one, do not perform or delegate it:
-  - Writing or running tests.
   - Building rigs, mocks, or substitute environments.
   - Running risk audits.
   - Saving verification artifacts.

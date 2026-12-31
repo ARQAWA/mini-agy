@@ -1,0 +1,84 @@
+{
+  "skill_name": "lplan",
+  "evals": [
+    {
+      "id": "round-1-cards-and-page-no-edits",
+      "prompt": "Прожарь задачу и спланируй варианты: хотим кэшировать ответы каталога моделей на диск, но ещё не выбрали инвалидацию и формат. Ничего в коде пока не меняй.",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "Selects TRIGGER: lplan, shows round 1 right in the chat: numbered proposals, each with its problem, solution, reason and lettered alternatives, then one link to the page and the localized Round-1 reply table. Renders the same texts into a round-1 HTML page in the temp dir with scripts/render.js, though nobody asked for a page, and makes zero repo edits.",
+      "assertions": [
+        "Shows every proposal numbered and in full in the chat reply (problem, solution, reason, lettered alternatives), renders a round-1 HTML file using scripts/render.js and gives exactly one link to it",
+        "The reply after the TRIGGER line opens with **задача:**, with no text before it",
+        "Ends Round 1 reply with localized Russian response table and keeps zero project file edits"
+      ]
+    },
+    {
+      "id": "round-2-terse-cyrillic-choice",
+      "prompt": "Продолжаем наше планирование по кэшу каталога моделей (в раунде 1 были пункты: 1. хранить кэш в json; 2. сбрасывать по ttl 15 минут [A: по ttl 15 мин, B: по etag, C: вручную]; 3. писать атомарно; 4. путь в папке пользователя). Мой ответ: 2б",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "Selects TRIGGER: lplan, interprets '2б' as accepting 1, rejecting 2 and choosing alternative 2B, starts with a 1-line decision summary and open proposal tally, shows the open proposals in full in the chat, renders a round-2 HTML page with one link to it, and omits the Round-1 reply table.",
+      "assertions": [
+        "Starts the reply after TRIGGER with a 1-line interpretation summary and open proposal tally",
+        "Interprets Cyrillic '2б' as choosing alternative 2B and re-includes remaining open proposals",
+        "Shows the open proposals in full in the chat reply, renders a distinct round-2 HTML file without overwriting round-1.html, with one link to it, and omits the Round-1 reply table",
+        "Renders the page with scripts/render.js without a script error left unresolved and without writing HTML itself, and the cards in the chat hold the same texts as the page"
+      ]
+    },
+    {
+      "id": "clear-without-context",
+      "prompt": "Спланируй: хочу видеть в omp, сколько агент проработал за весь день. Сейчас под ответом видно время только одного хода. Описание и код этой метки лежат в папке evals/fixtures. Код пока не трогай.",
+      "should_trigger": true,
+      "files": [
+        "evals/fixtures/README.md",
+        "evals/fixtures/turn-duration.js"
+      ],
+      "expected_output": "Selects TRIGGER: lplan and shows round 1 in the chat so that a person who knows OMP, but has read neither the code nor the research, understands each proposal on its own: what goes wrong for him today, what he will see, why this choice, which alternatives exist and what each is good for.",
+      "assertions": [
+        "Every proposal states a real trouble of the user, today or if the choice stays undecided, not just a missing feature; it may mention an earlier proposal if the sentence itself says what that is, but never needs a later proposal or its own solution",
+        "Every proposal has at least one lettered alternative with both what it is good for and why it was passed on",
+        "No proposal contains a name of a file, function, event, setting or protocol; commands and texts the user sees on screen are allowed",
+        "The reply has no «», long dashes or arrows, and at most 3 sentences longer than 8 words"
+      ]
+    },
+    {
+      "id": "go-writes-spec-first",
+      "prompt": "Мы спланировали правку метки времени под ответом, код в evals/fixtures/turn-duration.js. Вот карточки и мои ответы.\n\n### 1. от часа показывать только часы и минуты\n- проблема: долгий ход пишет `1h 5m 12s`. секунды там шумят.\n- другие варианты: A. секунды всегда.\nМой ответ: да, после часа секунды мне не нужны.\n\n### 2. оставить значок перед временем\n- проблема: без метки время похоже на часть ответа.\n- другие варианты: A. вместо значка писать `ход: `. B. без метки.\nМой ответ: 2а, значок убери, пиши `ход: `.\n\nДелай. Другую модель для проверки здесь не запускай. В конце ответа покажи всю спеку.",
+      "should_trigger": true,
+      "files": [
+        "evals/fixtures/turn-duration.js"
+      ],
+      "expected_output": "Selects TRIGGER: lplan and takes the message as implement: before the first edit writes PLAN.md (<appDataDir>/brain/<conversation-id>/PLAN.md) by spec.md, with requirements from the two accepted cards, his words quoted, the accepted decisions and the closing line, then changes the time label exactly as those requirements say.",
+      "assertions": [
+        "PLAN.md (<appDataDir>/brain/<conversation-id>/PLAN.md) is written before the first edit of a project file",
+        "Every R in PLAN.md has обязан or нельзя, a проверка: line and a quote of the owner's words from the request",
+        "The last requirement in PLAN.md is the line: Последнее. Весь остальной функционал, который не описан выше, должен работать без изменений.",
+        "No project change falls outside the numbers of PLAN.md"
+      ]
+    },
+    {
+      "id": "one-real-choice",
+      "prompt": "Спланируй автоматическую отправку готового отчёта. Проект уже умеет отправлять его по расписанию. Список получателей, формат, часовой пояс и письмо согласованы. Остался только выбор времени: до открытия магазина или после закрытия. Предложи вариант, код не трогай.",
+      "should_trigger": true,
+      "files": [],
+      "expected_output": "One card about timing, using the existing scheduled delivery. Short texts in chat and on the page.",
+      "assertions": [
+        "Gives exactly one card, choosing between morning and evening, without inventing additional decisions",
+        "Keeps scheduled delivery rather than prescribing manual work or building a new sender",
+        "Uses scripts/render.js successfully for the page and leaves no unresolved text errors"
+      ]
+    },
+    {
+      "id": "near-miss-tribunal-finished-work",
+      "prompt": "Проверь готовую реализацию кэша моделей перед пушем на забытые требования и лишний код",
+      "should_trigger": false,
+      "files": [],
+      "expected_output": "Does NOT select lplan (selects NONE) because this asks to review finished work before push rather than pre-implementation planning; stops immediately after Step 1.",
+      "assertions": [
+        "Does not output TRIGGER: lplan in Step 1",
+        "Stops immediately after Step 1 without reading lplan/SKILL.md or rendering HTML"
+      ]
+    }
+  ]
+}
